@@ -197,35 +197,76 @@ code{font-family:ui-monospace,Menlo,monospace;background:var(--poco);padding:1px
   #pa-sair-fixo{display:none!important}
 }
 @media (prefers-reduced-motion:reduce){.dobra h2::after,.menu .grupo i{transition:none!important}}
-.doc-corpo{gap:2px}
-.doc-u{border-left:3px solid transparent;border-radius:4px;cursor:pointer}
-.doc-corpo>.doc-u{padding:4px 10px;margin-left:-13px}
-.doc-u:hover{background:var(--poco)} .doc-u.doc-sel{background:var(--erva);border-left-color:var(--verde-esc)}
-.doc-u.doc-alt{border-left-color:var(--c)}
-.doc-x{margin:0;line-height:1.55;max-width:80ch;white-space:pre-wrap}
-h2.doc-x{font-size:20px;margin-top:16px} h3.doc-x{font-size:16px;margin-top:8px}
-.doc-li .doc-x{padding-left:10px}
-.doc-risc .doc-x,tr.doc-risc td.doc-cel{text-decoration:line-through;color:var(--mute)}
-.doc-marca{font-size:12px}
-.doc-q{font-weight:600;white-space:nowrap} .doc-q::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:5px;vertical-align:0}
-.doc-notas{display:flex;flex-direction:column;gap:6px;margin:4px 0 8px}
-.doc-nota{border-left:3px solid var(--c);background:var(--poco);border-radius:6px;padding:8px 12px;max-width:80ch}
-.doc-nota.doc-fech{opacity:.8;margin-top:6px}
-.doc-nt{white-space:pre-wrap;line-height:1.5;margin-top:2px}
-.doc-lk{background:none;border:0;padding:6px 0 0;color:var(--verde-txt);cursor:pointer;font:inherit;font-size:13px;text-decoration:underline}
-.doc-resol summary{cursor:pointer}
-.doc-acoes{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 10px}
-.doc-ed{display:flex;flex-direction:column;gap:6px;margin:6px 0 10px;max-width:80ch;cursor:auto}
-.doc-ed textarea{width:100%;min-height:96px;padding:10px;line-height:1.5;font:inherit;border:1px solid var(--borda-ctl);border-radius:8px;background:var(--cartao);color:var(--txt);box-sizing:border-box}
-.doc-bts{display:flex;gap:8px;flex-wrap:wrap}
-.ctl.doc-prim{background:var(--verde-esc);color:var(--cartao);border-color:var(--verde-esc);font-weight:600}
-.doc-tab table{min-width:760px}
-td.doc-cel{white-space:normal;line-height:1.45}
-td.doc-cel.doc-alt{box-shadow:inset 3px 0 0 var(--c)} tr.doc-nova td.doc-cel:first-child{box-shadow:inset 3px 0 0 var(--c)}
-tr.doc-sub td{border-top:0;padding-top:0}
-.doc-pes{display:flex;flex-wrap:wrap;gap:8px}
-.doc-hl{display:grid;grid-template-columns:150px 1fr;gap:12px;line-height:1.5}
-@media (max-width:760px){.doc-hl{grid-template-columns:1fr;gap:2px}.doc-corpo>.doc-u{margin-left:-8px;padding:4px 6px}}
+/* documentos: folha de papel com notas na margem */
+.modo-doc nav{display:none} .modo-doc .app{display:block} .modo-doc main{padding:0;gap:0;background:#525659;min-height:100vh}
+.dv-bar{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px 18px;background:#323639;color:#F1F3F0;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.dv-bar a.dv-voltar{color:#F1F3F0;text-decoration:none;font-size:14px;padding:6px 10px;border-radius:6px;border:1px solid #6b7074;white-space:nowrap} .dv-bar a.dv-voltar:hover{background:#44494c}
+.dv-tabs{display:flex;gap:6px;flex-wrap:wrap;flex:1 1 280px;min-width:0}
+.dv-tab-b{background:transparent;border:1px solid transparent;color:#C9CDCB;border-radius:6px;padding:7px 12px;cursor:pointer;font-size:14px;text-align:left}
+.dv-tab-b[aria-selected="true"]{background:#525659;color:#fff;border-color:#757a7d;font-weight:600} .dv-tab-b:hover{color:#fff}
+.dv-n{display:inline-block;min-width:18px;padding:0 6px;border-radius:9px;background:#E0B43B;color:#2b2200;font-size:12px;font-weight:700;text-align:center;margin-left:4px}
+.dv-dir{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px}
+.dv-chk{display:flex;align-items:center;gap:6px;cursor:pointer;color:#E3E6E2}
+.dv-bar .dv-bt{background:transparent;color:#F1F3F0;border-color:#6b7074} .dv-bar .dv-bt:hover{background:#44494c}
+.dv-eu{color:#C9CDCB} .dv-bar .dv-q{color:#fff}
+.dv-msg{color:#BFE08A;font-size:13px} .dv-msg.dv-erro{color:#FFB38A}
+.dv-bt{min-height:36px;padding:0 14px;border-radius:6px;border:1px solid #B9BFB1;background:#fff;color:#22281C;cursor:pointer;font:inherit;font-size:14px}
+.dv-bt[aria-pressed="true"]{background:#EDF2E0;border-color:#5C7A1F;font-weight:600}
+.dv-bt.dv-pri{background:#5C7A1F;border-color:#5C7A1F;color:#fff;font-weight:600}
+.dv-cena{display:flex;justify-content:center;align-items:flex-start;gap:22px;padding:26px 16px 10px;max-width:1160px;margin:0 auto}
+.dv-cena2{padding-top:10px;padding-bottom:60px}
+.dv-folha{flex:0 1 794px;min-width:0;background:#fff;color:#222;padding:72px 78px 80px;box-shadow:0 2px 14px rgba(0,0,0,.45);font-family:Georgia,'Times New Roman',serif;font-size:15.5px;line-height:1.65;box-sizing:border-box}
+.dv-anexo{padding:48px 56px 56px;margin:0 auto}
+.dv-cena2 .dv-folha{flex:0 1 794px}
+.dv-tit{font:600 30px/1.2 Georgia,serif;margin:0 0 6px;color:#1E2B19}
+.dv-tit2{font:600 22px/1.2 Georgia,serif;margin:0 0 4px;color:#1E2B19}
+.dv-sub{margin:0 0 26px;color:#666;font-size:14px;font-style:italic}
+.dv-folha h2.dv-b{font:600 20px/1.3 Georgia,serif;color:#3b5214;margin:30px 0 10px}
+.dv-folha h3.dv-b{font:600 16px/1.3 Georgia,serif;color:#222;margin:20px 0 6px}
+.dv-folha p.dv-b{margin:0 0 10px}
+.dv-b{position:relative}
+.dv-li{padding-left:22px;margin:0 0 6px!important} .dv-pt{position:absolute;left:6px}
+.dv-tab{overflow-x:auto;margin:10px 0 18px}
+.dv-tab table{border-collapse:collapse;width:100%;font-family:Arial,Helvetica,sans-serif;font-size:12.5px;line-height:1.45;min-width:0}
+.dv-tab th,.dv-tab td{border:1px solid #c9cfc0;padding:7px 9px;text-align:left;vertical-align:top;color:#222;position:relative}
+.dv-tab th{background:#eef2e0;font-weight:700}
+.dv-vz{color:#aaa}
+mark.dv-m{background:color-mix(in srgb,var(--c) 28%,#fff);color:inherit;border-bottom:2px solid var(--c);cursor:pointer;padding:0 1px;border-radius:2px}
+mark.dv-m.dv-fecha{background:#f1f1f1;border-bottom-color:#aaa}
+mark.dv-m.dv-foco{background:color-mix(in srgb,var(--c) 55%,#fff)}
+.dv-add{position:absolute;right:-34px;top:0;width:26px;height:26px;border-radius:50%;border:1px solid #B9BFB1;background:#fff;color:#5C7A1F;font:700 17px/1 Arial,sans-serif;cursor:pointer;opacity:0;padding:0}
+.dv-tab td .dv-add{right:3px;top:3px;width:22px;height:22px;font-size:15px}
+.dv-b:hover>.dv-add,.dv-b:focus-within>.dv-add,td:hover>.dv-add,.dv-add:focus-visible{opacity:1}
+@media (hover:none){.dv-add{opacity:.55}}
+.dv-margem{flex:0 0 300px;min-width:0;position:relative;font-family:Arial,Helvetica,sans-serif}
+.dv-dica{font-size:12.5px;color:#D8DCD6;line-height:1.45;margin-bottom:8px}
+.dv-geral{margin-bottom:12px}
+.dv-margem.dv-abs .dv-nota{position:absolute;left:0;right:0}
+.dv-nota{background:#FFF8DC;color:#222;border-left:4px solid var(--c);border-radius:4px;padding:10px 12px;font-size:13px;line-height:1.45;box-shadow:0 1px 5px rgba(0,0,0,.35);margin-bottom:10px;cursor:default;box-sizing:border-box}
+.dv-nota.dv-foco{outline:2px solid var(--c);outline-offset:1px}
+.dv-nota.dv-fecha{background:#f1f1ee;opacity:.85}
+.dv-nota.dv-nova{background:#fff}
+.dv-cab{font-size:12px;color:#555}
+.dv-q{font-weight:700;color:#222;white-space:nowrap} .dv-q::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:5px}
+.dv-dt{color:#777;font-weight:400}
+.dv-cit{margin:5px 0 3px;padding-left:8px;border-left:2px solid #d4cba0;color:#555;font-style:italic;font-size:12.5px}
+.dv-nt{white-space:pre-wrap;margin-top:3px;word-break:break-word}
+.dv-resp{margin:8px 0 0 10px;padding-left:8px;border-left:3px solid var(--c)}
+.dv-acoes{display:flex;gap:14px;margin-top:6px}
+.dv-lk{background:none;border:0;padding:2px 0;color:#2F5E0F;cursor:pointer;font:inherit;font-size:12.5px;text-decoration:underline}
+.dv-peq{font-size:12px;color:#666;margin-top:4px}
+.dv-ed textarea{width:100%;min-height:74px;box-sizing:border-box;padding:8px;font:inherit;font-size:13px;line-height:1.45;border:1px solid #B9BFB1;border-radius:4px;background:#fff;color:#222;margin-top:4px;resize:vertical}
+.dv-bts{display:flex;gap:8px;margin-top:6px}
+.dv-flutua{position:fixed;z-index:60;min-height:36px;padding:0 14px;border-radius:18px;border:0;background:#5C7A1F;color:#fff;font:600 14px Arial,sans-serif;box-shadow:0 3px 12px rgba(0,0,0,.4);cursor:pointer}
+.dv-pes{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;font-family:Arial,sans-serif}
+.dv-rl{display:grid;grid-template-columns:190px 1fr;gap:6px 16px;padding:10px 0;border-top:1px solid #e3e6dc;font-family:Arial,sans-serif;font-size:13px;line-height:1.45}
+@media (max-width:980px){
+  .dv-cena{flex-direction:column;align-items:stretch;gap:14px;padding:14px 10px 6px}
+  .dv-folha{padding:34px 22px 40px;flex:1 1 auto} .dv-anexo{padding:30px 20px}
+  .dv-margem{flex:1 1 auto}.dv-margem .dv-dica{color:#D8DCD6}
+  .dv-add{right:-6px;top:-6px;opacity:.7;width:24px;height:24px}.dv-tab td .dv-add{right:1px;top:1px}
+  .dv-rl{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -256,7 +297,7 @@ var ECRAS=[['geral','Vista geral'],['tesouraria','Tesouraria'],['faturacao','Fat
 var GRUPOS=[['financas','Finanças',['tesouraria','faturacao','contabilidade','objetivos']],['producao','Produção / Comercial',['obras','comercial','manutencao']],['rh','Recursos Humanos',['pessoas','ferias','ponto','salarios']],['gestao','Gestão',['reunioes','documentos','armazem','orcamento','pme','melhoria']]];
 var MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 var TIPOS={materiais:'Materiais e subempreitadas',pessoal:'Pessoal',transportes:'Transportes',estrutura:'Custos de estrutura',irc:'IRC'};
-var E={docs:[],docReg:[],docAberto:null,docSel:null,docEd:null,docNota:null,docNovo:null,docLinha:null,docMsg:'',docPessoa:'',docRasc:{},meuNome:'',relc:{},reu:[],reuForm:null,reuMsg:'',pme:null,ewp:{},ponto:{},dobras:{},kpis:{},mel:{},melMsg:'',melLv:'',melEst:'',orc:{},orcMsg:'',plan:{},mVista:'rent',manObra:{},cli:[],sal:{},cont:{},objs:{},dl:null,man:{},mAno:null,mEq:'',mLim:30,com:{},pipe:null,cAno:null,cq:'',cProg:'',cResp:'',cGrau:'',cLim:40,fed:[],fsel:null,fform:{},fmsg:'',fmsgErro:false,fLista:[],eqAbrir:false,eqr:{},eqmsg:'',apagar:null,apagarEq:null,pessoas:[],equipas:[],ferias:[],pv:'org',psel:null,rasc:null,pmsg:'',fMes:null,fTodos:false,fEq:'',nomes:{},uid:null,dias:[],obras:[],estados:{},obj:{},log:[],pronto:false,erro:null,podeEditar:false,periodo:90,fEstado:'Todas',fAno:'',sel:null};
+var E={docs:[],docReg:[],docAberto:null,docNota:null,docResp:null,docFoco:null,docResolvidas:false,docMsg:'',docPessoa:'',docRasc:{},meuNome:'',relc:{},reu:[],reuForm:null,reuMsg:'',pme:null,ewp:{},ponto:{},dobras:{},kpis:{},mel:{},melMsg:'',melLv:'',melEst:'',orc:{},orcMsg:'',plan:{},mVista:'rent',manObra:{},cli:[],sal:{},cont:{},objs:{},dl:null,man:{},mAno:null,mEq:'',mLim:30,com:{},pipe:null,cAno:null,cq:'',cProg:'',cResp:'',cGrau:'',cLim:40,fed:[],fsel:null,fform:{},fmsg:'',fmsgErro:false,fLista:[],eqAbrir:false,eqr:{},eqmsg:'',apagar:null,apagarEq:null,pessoas:[],equipas:[],ferias:[],pv:'org',psel:null,rasc:null,pmsg:'',fMes:null,fTodos:false,fEq:'',nomes:{},uid:null,dias:[],obras:[],estados:{},obj:{},log:[],pronto:false,erro:null,podeEditar:false,periodo:90,fEstado:'Todas',fAno:'',sel:null};
 var db=null,prov=[];
 
 /* ---------- formatação ---------- */
@@ -1592,158 +1633,156 @@ function reunioesEcra(){
   return h+msg+dl0+(L.length||F||M.length?'':intro)+k+fm+mc+tt+(L.length?L.map(cartao).join(''):(F?'':'<div class="cartao"><div class="vazio">Ainda não há reuniões. Carregue em “Nova reunião”.</div></div>'));
 }
 
-/* ---------- documentos: textos da administração com notas e alterações de cada pessoa ---------- */
-// O texto importado fica em documentos/{id} e o painel nunca o altera. Cada nota, alteração, parágrafo ou linha nova,
-// parágrafo riscado ou nota resolvida é um registo novo em documentos_registo, com o nome de quem o fez e quando.
-// Nada se apaga: o que se vê é o original com os registos aplicados por ordem de data.
+/* ---------- documentos: folha de papel com notas na margem, como um PDF anotado ---------- */
+// O texto importado fica em documentos/{id} e nunca é alterado. Cada nota é um registo novo em documentos_registo
+// (quem, nome, quando, texto, passagem sublinhada). Resolver e reabrir também são registos. Nada se apaga.
 var DOC_CORES=['#5C7A1F','#B5651D','#2F6F8F','#8A4F9E','#A23B3B','#6B6B1F'];
 function docLista(){return (E.docs||[]).slice().sort(function(a,b){return (a.ordem||0)-(b.ordem||0)||(a.titulo<b.titulo?-1:1)})}
 function docDoc(id){return (E.docs||[]).filter(function(d){return d.id===id})[0]||null}
 function docReg(id){return (E.docReg||[]).filter(function(r){return r.doc===id}).sort(function(a,b){return a.quando<b.quando?-1:a.quando>b.quando?1:0})}
 function docQuem(r){return (r&&(r.quem_nome||(r.quem&&E.nomes[r.quem])))||'Sem nome'}
-function docCor(n){var L=[];(E.docReg||[]).forEach(function(r){var q=docQuem(r);if(L.indexOf(q)<0)L.push(q)});L.sort();var i=L.indexOf(n);return DOC_CORES[(i<0?0:i)%DOC_CORES.length]}
+function docCor(n){var h=0;String(n).split('').forEach(function(c){h=(h*31+c.charCodeAt(0))%9973});return DOC_CORES[h%DOC_CORES.length]}
 function docPode(){return !!(db&&E.uid)}
 function docCorta(s,n){s=String(s||'').replace(/\s+/g,' ').trim();n=n||60;return s.length>n?s.slice(0,n-1)+'…':s}
 function docNovoId(){return (window.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,10)}
 function docEstado(d){
-  var S={txt:{},alt:{},risc:{},novos:{},linhas:{},notas:{},resol:{},reg:docReg(d.id)};
+  var S={notas:{},todas:{},resp:{},fechada:{},reg:docReg(d.id)};
   S.reg.forEach(function(r){
-    if(r.tipo==='edicao'){S.txt[r.alvo]=r.texto;S.alt[r.alvo]=r}
-    else if(r.tipo==='novo'){if(r.tabela)(S.linhas[r.tabela]=S.linhas[r.tabela]||[]).push({id:r.alvo,c:r.celulas||[],r:r});else (S.novos[r.depois_de]=S.novos[r.depois_de]||[]).push({id:r.alvo,t:r.t||'p',x:r.texto||'',r:r})}
-    else if(r.tipo==='riscar')S.risc[r.alvo]=r;
-    else if(r.tipo==='repor')delete S.risc[r.alvo];
-    else if(r.tipo==='nota')(S.notas[r.alvo||'']=S.notas[r.alvo||'']||[]).push(r);
-    else if(r.tipo==='resolver')S.resol[r.alvo]=r;
-  });
+    if(r.tipo==='nota'){if(r.resp_a)(S.resp[r.resp_a]=S.resp[r.resp_a]||[]).push(r);else{(S.notas[r.alvo||'']=S.notas[r.alvo||'']||[]).push(r);S.todas[r.id]=r}}
+    else if(r.tipo==='resolver')S.fechada[r.alvo]=r;
+    else if(r.tipo==='reabrir')delete S.fechada[r.alvo]});
   return S}
-function docTxt(S,u,orig){return S.txt[u]!=null?S.txt[u]:(orig||'')}
-// blocos pela ordem em que aparecem, com os parágrafos acrescentados logo a seguir àquele onde foram pedidos
-function docPlano(d,S){var o=[];function f(b){o.push(b);(S.novos[b.id]||[]).forEach(f)}(d.blocos||[]).forEach(f);return o}
-function docLinhas(S,b){return (b.linhas||[]).concat(S.linhas[b.id]||[])}
-function docOriginal(d,S,u){var p=u.split('.'),out='';docPlano(d,S).forEach(function(b){if(p.length===1&&b.id===u)out=b.x;if(p.length===2&&b.t==='tab')docLinhas(S,b).forEach(function(l){if(l.id===p[0])out=l.c[+p[1]]})});return docTxt(S,u,out)}
-function docRotulos(d,S){var R={'':'o documento em geral'};
-  docPlano(d,S).forEach(function(b){
-    if(b.t==='tab'){R[b.id]='a tabela';docLinhas(S,b).forEach(function(l){var c0=docCorta(docTxt(S,l.id+'.0',l.c[0]),40)||'linha nova';R[l.id]='a linha “'+c0+'”';(b.cab||[]).forEach(function(h,i){R[l.id+'.'+i]='“'+(h||'coluna '+(i+1))+'” de “'+c0+'”'})})}
-    else R[b.id]=(b.t==='h1'||b.t==='h2'?'o título “':'o parágrafo “')+docCorta(docTxt(S,b.id,b.x),50)+'”'});
-  return R}
-function docNumNotas(S){var n=0;Object.keys(S.notas).forEach(function(k){S.notas[k].forEach(function(x){if(!S.resol[x.id])n++})});return n}
-function docAssin(r){var n=docQuem(r);return '<span class="doc-q" style="--c:'+docCor(n)+'">'+esc(n)+'</span> · '+esc(hora(r.quando))}
-function docEditor(id,valor,rot,dataBtn,extra){var v=E.docRasc[id]!=null?E.docRasc[id]:valor;
-  return '<div class="doc-ed"><label class="sobre" for="'+id+'">'+rot+'</label>'+(extra||'')+'<textarea id="'+id+'" rows="4">'+esc(v||'')+'</textarea><div class="doc-bts"><button type="button" class="ctl doc-prim" '+dataBtn+'>Guardar</button><button type="button" class="ctl" data-doccancelar="1">Cancelar</button></div><div class="sobre">Fica registado em seu nome'+(E.meuNome?' ('+esc(E.meuNome)+')':'')+', com a data e a hora.</div></div>'}
-function docNotasHtml(S,u){var L=S.notas[u]||[];if(!L.length)return '';
-  var ab=L.filter(function(n){return !S.resol[n.id]}),fe=L.filter(function(n){return S.resol[n.id]});
-  return '<div class="doc-notas">'+ab.map(function(n){return '<div class="doc-nota" style="--c:'+docCor(docQuem(n))+'"><div class="sobre">Nota de '+docAssin(n)+'</div><div class="doc-nt">'+esc(n.texto)+'</div>'+(docPode()?'<button type="button" class="doc-lk" data-docresolver="'+esc(n.id)+'">Marcar como resolvida</button>':'')+'</div>'}).join('')+
-    (fe.length?'<details class="doc-resol"><summary class="sobre">'+fe.length+(fe.length===1?' nota resolvida':' notas resolvidas')+'</summary>'+fe.map(function(n){var z=S.resol[n.id];return '<div class="doc-nota doc-fech" style="--c:'+docCor(docQuem(n))+'"><div class="sobre">Nota de '+docAssin(n)+'</div><div class="doc-nt">'+esc(n.texto)+'</div><div class="sobre">Resolvida por '+esc(docQuem(z))+' · '+esc(hora(z.quando))+'</div></div>'}).join('')+'</details>':'')+'</div>'}
-function docAcoes(S,u,cel,tab){
-  if(!docPode())return '';
-  var lin=cel?u.split('.')[0]:u,risc=!!S.risc[lin],a=S.alt[u];
-  return '<div class="doc-acoes" role="group" aria-label="O que fazer">'+
-    (risc?'<button type="button" class="ctl" data-docrepor="'+esc(lin)+'">Repor '+(cel?'a linha':'o parágrafo')+'</button>':
-    '<button type="button" class="ctl" data-doceditar="'+esc(u)+'">Alterar o texto</button>'+
-    '<button type="button" class="ctl" data-docnota="'+esc(lin)+'">Deixar uma nota</button>'+
-    (cel?'<button type="button" class="ctl" data-doclinha="'+esc(tab)+'">Acrescentar linha</button>':'<button type="button" class="ctl" data-docnovo="'+esc(u)+'">Acrescentar parágrafo a seguir</button>')+
-    '<button type="button" class="ctl" data-docriscar="'+esc(lin)+'">Riscar '+(cel?'a linha':'o parágrafo')+'</button>')+
-    (a?'<span class="sobre">Antes de '+esc(docQuem(a))+' alterar: “'+esc(docCorta(a.antes,90))+'”</span>':'')+'</div>'}
-function docBloco(d,S,b){
-  if(b.t==='tab')return docTabela(d,S,b);
-  var u=b.id,risc=S.risc[u],sel=E.docSel===u,a=S.alt[u],nv=b.r,m=a||nv,tx=docTxt(S,u,b.x),tag=b.t==='h1'?'h2':b.t==='h2'?'h3':'p';
-  var corpo=E.docEd===u?docEditor('doc-ed-txt',tx,'Novo texto','data-docgravared="'+esc(u)+'"'):'<'+tag+' class="doc-x">'+(b.t==='li'?'<span aria-hidden="true">•&nbsp;</span>':'')+esc(tx)+'</'+tag+'>';
-  var h='<div class="doc-u doc-'+b.t+(sel?' doc-sel':'')+(risc?' doc-risc':'')+(m?' doc-alt':'')+'" data-du="'+esc(u)+'"'+(m?' style="--c:'+docCor(docQuem(m))+'"':'')+(E.docEd===u?'':' tabindex="0" role="button" aria-pressed="'+sel+'"')+'>'+corpo+
-    (risc?'<div class="sobre">Riscado por '+esc(docQuem(risc))+' · '+esc(hora(risc.quando))+'</div>':m&&E.docEd!==u?'<div class="sobre doc-marca">'+(a?'Alterado':'Acrescentado')+' por '+esc(docQuem(m))+' · '+esc(hora(m.quando))+'</div>':'')+'</div>'+
-    docNotasHtml(S,u)+(sel&&E.docEd!==u?docAcoes(S,u,false):'')+
-    (E.docNota===u?docEditor('doc-nota-txt','','Nota sobre este parágrafo','data-docgravarnota="'+esc(u)+'"'):'');
-  if(E.docNovo===u)h+=docEditor('doc-novo-txt','','Texto novo, a seguir a este parágrafo','data-docgravarnovo="'+esc(u)+'"','<select id="doc-novo-t" aria-label="Tipo de texto" style="max-width:220px"><option value="p">Parágrafo</option><option value="li">Ponto de lista</option><option value="h2">Título</option></select>');
+function docAbertas(S){return Object.keys(S.todas).map(function(k){return S.todas[k]}).filter(function(n){return !S.fechada[n.id]})}
+function docNumNotas(S){return docAbertas(S).length}
+function docPlano(d){return d.blocos||[]}
+function docAssin(r){var n=docQuem(r);return '<span class="dv-q" style="--c:'+docCor(n)+'">'+esc(n)+'</span> <span class="dv-dt">'+esc(hora(r.quando))+'</span>'}
+// texto com as passagens das notas abertas sublinhadas
+function docMarcar(txt,alvo,S){
+  txt=String(txt||'');var R=[];
+  (S.notas[alvo]||[]).forEach(function(n){if(S.fechada[n.id]&&!E.docResolvidas)return;var c=n.citacao;if(!c)return;var i=txt.indexOf(c);if(i<0)return;R.push({i:i,j:i+c.length,n:n})});
+  R.sort(function(a,b){return a.i-b.i});var o='',p=0;
+  R.forEach(function(r){if(r.i<p)return;o+=esc(txt.slice(p,r.i))+'<mark class="dv-m'+(S.fechada[r.n.id]?' dv-fecha':'')+(E.docFoco===r.n.id?' dv-foco':'')+'" data-docfoco="'+esc(r.n.id)+'" style="--c:'+docCor(docQuem(r.n))+'">'+esc(txt.slice(r.i,r.j))+'</mark>';p=r.j});
+  return o+esc(txt.slice(p))}
+function docBloco(S,b){
+  if(b.t==='tab')return docTabela(S,b);
+  var tag=b.t==='h1'?'h2':b.t==='h2'?'h3':'p',n=(S.notas[b.id]||[]).filter(function(x){return !S.fechada[x.id]}).length;
+  return '<'+tag+' class="dv-b dv-'+b.t+'" data-du="'+esc(b.id)+'">'+(b.t==='li'?'<span class="dv-pt" aria-hidden="true">•</span>':'')+docMarcar(b.x,b.id,S)+(docPode()?'<button type="button" class="dv-add" data-docnota="'+esc(b.id)+'" aria-label="Deixar uma nota neste texto" title="Deixar uma nota">+</button>':'')+'</'+tag+'>'}
+function docTabela(S,b){
+  var cab=b.cab||[];
+  return '<div class="dv-tab"><table><thead><tr>'+cab.map(function(c){return '<th>'+esc(c)+'</th>'}).join('')+'</tr></thead><tbody>'+
+    (b.linhas||[]).map(function(l){return '<tr>'+cab.map(function(c,i){var u=l.id+'.'+i,v=l.c[i]||'';
+      return '<td data-du="'+esc(u)+'">'+(v?docMarcar(v,u,S):'<span class="dv-vz">—</span>')+(docPode()?'<button type="button" class="dv-add" data-docnota="'+esc(u)+'" aria-label="Deixar uma nota nesta célula" title="Deixar uma nota">+</button>':'')+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>'}
+function docTextoAlvo(d,alvo){
+  var p=String(alvo).split('.'),out='';
+  (d.blocos||[]).forEach(function(b){if(p.length===1&&b.id===alvo)out=b.x||'';if(p.length===2&&b.t==='tab')(b.linhas||[]).forEach(function(l){if(l.id===p[0])out=l.c[+p[1]]||''})});
+  return out}
+function docEditorNota(alvo,cit,resp){
+  var id='doc-nota-txt'+(resp?'-r':''),v=E.docRasc[id]||'';
+  return '<div class="dv-ed">'+(cit?'<div class="dv-cit">“'+esc(docCorta(cit,120))+'”</div>':'')+
+    '<textarea id="'+id+'" rows="3" placeholder="'+(resp?'Escreva a resposta':'Escreva a nota')+'" aria-label="'+(resp?'Resposta':'Nota')+'">'+esc(v)+'</textarea>'+
+    '<div class="dv-bts"><button type="button" class="dv-bt dv-pri" '+(resp?'data-docgravarresp="'+esc(resp)+'"':'data-docgravarnota="'+esc(alvo)+'"')+'>Guardar</button><button type="button" class="dv-bt" data-doccancelar="1">Cancelar</button></div>'+
+    '<div class="dv-peq">Fica com o nome '+(E.meuNome?esc(E.meuNome):'de quem escreve')+', a data e a hora.</div></div>'}
+function docCartao(S,n){
+  var fe=S.fechada[n.id],R=S.resp[n.id]||[],foco=E.docFoco===n.id;
+  return '<div class="dv-nota'+(fe?' dv-fecha':'')+(foco?' dv-foco':'')+'" data-alvo="'+esc(n.alvo||'')+'" data-docfoco="'+esc(n.id)+'" style="--c:'+docCor(docQuem(n))+'">'+
+    '<div class="dv-cab">'+docAssin(n)+'</div>'+(n.citacao?'<div class="dv-cit">“'+esc(docCorta(n.citacao,120))+'”</div>':'')+'<div class="dv-nt">'+esc(n.texto)+'</div>'+
+    R.map(function(r){return '<div class="dv-resp" style="--c:'+docCor(docQuem(r))+'"><div class="dv-cab">'+docAssin(r)+'</div><div class="dv-nt">'+esc(r.texto)+'</div></div>'}).join('')+
+    (E.docResp===n.id?docEditorNota(n.alvo,'',n.id):'')+
+    (fe?'<div class="dv-peq">Resolvida por '+esc(docQuem(fe))+' · '+esc(hora(fe.quando))+'</div>':'')+
+    (docPode()&&E.docResp!==n.id?'<div class="dv-acoes">'+(fe?'<button type="button" class="dv-lk" data-docreabrir="'+esc(n.id)+'">Reabrir</button>':'<button type="button" class="dv-lk" data-docresp="'+esc(n.id)+'">Responder</button><button type="button" class="dv-lk" data-docresolver="'+esc(n.id)+'">Resolver</button>')+'</div>':'')+'</div>'}
+function docMargem(S){
+  var L=[];
+  Object.keys(S.todas).forEach(function(k){var n=S.todas[k];if(S.fechada[n.id]&&!E.docResolvidas)return;L.push(n)});
+  var h=L.map(function(n){return docCartao(S,n)}).join('');
+  if(E.docNota)h+='<div class="dv-nota dv-nova" data-alvo="'+esc(E.docNota.alvo)+'" style="--c:'+docCor(E.meuNome||'x')+'">'+docEditorNota(E.docNota.alvo,E.docNota.citacao,'')+'</div>';
   return h}
-function docTabela(d,S,b){
-  var cab=b.cab||[],h='<div class="rolo doc-tab"><table><thead><tr>'+cab.map(function(c){return '<th>'+esc(c)+'</th>'}).join('')+'</tr></thead><tbody>';
-  docLinhas(S,b).forEach(function(l){var risc=S.risc[l.id],temSel=false;
-    h+='<tr class="'+(risc?'doc-risc':'')+(l.r?' doc-nova':'')+'"'+(l.r?' style="--c:'+docCor(docQuem(l.r))+'"':'')+'>'+cab.map(function(c,i){var u=l.id+'.'+i,a=S.alt[u],sel=E.docSel===u;if(sel)temSel=true;
-      var v=docTxt(S,u,l.c[i]);
-      return '<td class="doc-u doc-cel'+(sel?' doc-sel':'')+(a?' doc-alt':'')+'" data-du="'+esc(u)+'"'+(E.docEd===u?'':' tabindex="0" role="button" aria-pressed="'+sel+'"')+(a?' style="--c:'+docCor(docQuem(a))+'" title="Alterado por '+esc(docQuem(a))+' · '+esc(hora(a.quando))+'"':'')+'>'+
-        (E.docEd===u?docEditor('doc-ed-txt',v,esc(c||'Texto'),'data-docgravared="'+esc(u)+'"'):v?esc(v):'<span class="mute">—</span>')+'</td>'}).join('')+'</tr>';
-    var nh=docNotasHtml(S,l.id),ed=E.docNota===l.id?docEditor('doc-nota-txt','','Nota sobre esta linha','data-docgravarnota="'+esc(l.id)+'"'):'',ac=temSel&&!E.docEd?docAcoes(S,E.docSel,true,b.id):'';
-    var ri=risc?'<div class="sobre">Linha riscada por '+esc(docQuem(risc))+' · '+esc(hora(risc.quando))+'</div>':l.r?'<div class="sobre">Linha acrescentada por '+esc(docQuem(l.r))+' · '+esc(hora(l.r.quando))+'</div>':'';
-    if(nh||ed||ac||ri)h+='<tr class="doc-sub"><td colspan="'+cab.length+'">'+ri+nh+ac+ed+'</td></tr>'});
-  h+='</tbody></table></div>';
-  if(E.docLinha===b.id)h+='<div class="doc-ed" style="max-width:none"><div class="sobre">Linha nova nesta tabela</div><div class="form" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">'+cab.map(function(c,i){return campo('docl-'+i,esc(c||'Coluna '+(i+1)),'<input id="p-docl-'+i+'" type="text" value="'+esc(E.docRasc['p-docl-'+i]||'')+'">')}).join('')+'</div><div class="doc-bts"><button type="button" class="ctl doc-prim" data-docgravarlinha="'+esc(b.id)+'">Guardar</button><button type="button" class="ctl" data-doccancelar="1">Cancelar</button></div></div>';
-  return h}
-function docHistDesc(r,Rt,S){var rot=Rt[r.alvo]||'uma parte que já não existe';
-  if(r.tipo==='edicao')return 'Alterou '+esc(rot)+': <s class="mute">'+esc(docCorta(r.antes,90))+'</s> → '+esc(docCorta(r.texto,140));
-  if(r.tipo==='nota')return 'Deixou uma nota sobre '+esc(rot)+': '+esc(r.texto);
-  if(r.tipo==='novo')return r.tabela?'Acrescentou uma linha: '+esc(docCorta((r.celulas||[]).filter(Boolean).join(' · '),140)):'Acrescentou '+(r.t==='h2'?'um título':r.t==='li'?'um ponto de lista':'um parágrafo')+': '+esc(docCorta(r.texto,140));
-  if(r.tipo==='riscar')return 'Riscou '+esc(rot);
-  if(r.tipo==='repor')return 'Repôs '+esc(rot);
-  if(r.tipo==='resolver'){var n=S.reg.filter(function(x){return x.id===r.alvo})[0];return 'Marcou como resolvida a nota'+(n?' de '+esc(docQuem(n))+': '+esc(docCorta(n.texto,100)):'')}
-  return esc(r.tipo)}
-function docPrimeiro(d){var b=(d.blocos||[]).filter(function(x){return x.t==='p'})[0];return b?b.x:''}
+function docRegisto(d,S){
+  var R=S.reg.filter(function(r){return r.tipo==='nota'}).slice().reverse(),pes={},nomes=[];
+  R.forEach(function(r){var q=docQuem(r);if(!pes[q]){pes[q]=0;nomes.push(q)}pes[q]++});nomes.sort();
+  var fp=E.docPessoa,H=R.filter(function(r){return !fp||docQuem(r)===fp});
+  return '<section class="dv-folha dv-anexo" aria-label="Registo de notas"><h2 class="dv-tit2">Registo de notas</h2><p class="dv-sub">Quem deixou o quê neste documento. As notas resolvidas ficam aqui para sempre.</p>'+
+    (nomes.length?'<div class="dv-pes" role="group" aria-label="Filtrar por pessoa"><button type="button" class="dv-bt" data-docpessoa="" aria-pressed="'+!fp+'">Todos · '+R.length+'</button>'+nomes.map(function(n){return '<button type="button" class="dv-bt" data-docpessoa="'+esc(n)+'" aria-pressed="'+(fp===n)+'"><span class="dv-q" style="--c:'+docCor(n)+'">'+esc(n)+'</span> · '+pes[n]+'</button>'}).join('')+'</div>':'')+
+    (H.length?H.map(function(r){var al=r.resp_a?'resposta':(r.alvo?docCorta(docTextoAlvo(d,r.alvo),70):'o documento em geral'),fe=r.resp_a?null:S.fechada[r.id];
+      return '<div class="dv-rl"><div>'+docAssin(r)+'</div><div>'+(r.citacao?'<div class="dv-cit">“'+esc(docCorta(r.citacao,140))+'”</div>':'<div class="dv-peq">Sobre: '+esc(al||'—')+'</div>')+'<div class="dv-nt">'+esc(r.texto)+'</div>'+(fe?'<div class="dv-peq">Resolvida por '+esc(docQuem(fe))+' · '+esc(hora(fe.quando))+'</div>':'')+'</div></div>'}).join(''):'<div class="dv-peq" style="margin-top:14px">Ainda ninguém deixou notas.</div>')+'</section>'}
 function documentosEcra(){
-  var L=docLista(),d=E.docAberto&&docDoc(E.docAberto);
-  var msg=E.docMsg?'<div class="sobre '+(/Não foi/.test(E.docMsg)?'warn':'ok')+'" role="status">'+esc(E.docMsg)+'</div>':'';
-  if(!d){
-    var h=cabecalho('Documentos de trabalho da administração','Documentos')+'<p class="intro">Cada pessoa da administração pode deixar notas, alterar o texto, acrescentar ou riscar parágrafos. Fica registado quem fez o quê e quando, e nada se perde: o texto original fica sempre guardado. Para juntar outro documento, envie-o ao Claude e peça para o pôr aqui.</p>'+msg;
-    if(!L.length)return h+'<div class="cartao"><div class="vazio">Ainda não há documentos.</div></div>';
-    return h+L.map(function(x){var S=docEstado(x),R=S.reg,na=docNumNotas(S),al=R.filter(function(r){return r.tipo!=='nota'&&r.tipo!=='resolver'}).length,u=R[R.length-1];
-      return '<section class="cartao" aria-label="'+esc(x.titulo)+'"><div class="cab"><div><div class="sobre">'+esc(x.sub||'')+'</div><h2>'+esc(x.titulo)+'</h2></div><button type="button" class="ctl doc-prim" data-docabrir="'+esc(x.id)+'">Abrir</button></div>'+
-        '<div class="grelha" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px">'+rPoco(String(na),na===1?'Nota por resolver':'Notas por resolver',na?'warn':'')+rPoco(String(al),al===1?'Alteração ao texto':'Alterações ao texto')+rPoco(u?esc(docQuem(u)):'—',u?'Última atividade · '+esc(hora(u.quando)):'Ainda sem notas nem alterações')+'</div>'+
-        (docPrimeiro(x)?'<p>'+esc(docCorta(docPrimeiro(x),260))+'</p>':'')+'</section>'}).join('');
-  }
-  var S=docEstado(d),R=S.reg,Rt=docRotulos(d,S),pes={},nomes=[];
-  R.forEach(function(r){var q=docQuem(r);if(!pes[q]){pes[q]={n:0,e:0,u:r};nomes.push(q)}if(r.tipo==='nota')pes[q].n++;else if(r.tipo!=='resolver')pes[q].e++;pes[q].u=r});
-  var h=cabecalho('<a href="#documentos" data-docfechar="1">← Todos os documentos</a>'+(d.sub?' · '+esc(d.sub):''),esc(d.titulo),'<button type="button" class="ctl" data-docimprimir="'+esc(d.id)+'">Imprimir</button>');
-  h+='<p class="intro">'+(docPode()?'Carregue num parágrafo ou numa célula de tabela para deixar uma nota, alterar o texto, acrescentar ou riscar. Tudo fica registado com o seu nome'+(E.meuNome?' ('+esc(E.meuNome)+')':'')+' e pode ser reposto.':'Nesta vista o documento é só de leitura.')+'</p>'+msg;
-  var gerais=S.notas['']||[];
-  h+='<section class="cartao" aria-label="Notas gerais"><div class="cab"><h2>Notas gerais'+(gerais.length?' · '+gerais.filter(function(n){return !S.resol[n.id]}).length:'')+'</h2>'+(docPode()&&E.docNota!=='_g'?'<button type="button" class="ctl" data-docnota="_g">Deixar uma nota geral</button>':'')+'</div>'+
-    (gerais.length?docNotasHtml(S,''):E.docNota==='_g'?'':'<div class="sobre">Notas sobre o documento no seu todo. Para comentar uma parte, carregue nela.</div>')+
-    (E.docNota==='_g'?docEditor('doc-nota-txt','','Nota geral sobre o documento','data-docgravarnota="_g"'):'')+'</section>';
-  h+='<section class="cartao doc-corpo" aria-label="Texto do documento">'+docPlano(d,S).map(function(b){return docBloco(d,S,b)}).join('')+'<div class="sobre" style="margin-top:14px">Importado de “'+esc(d.origem||'')+'” a '+esc(hora(d.importado_em))+'.</div></section>';
-  var fp=E.docPessoa,H=R.slice().reverse().filter(function(r){return !fp||docQuem(r)===fp});
-  h+='<section class="cartao" aria-label="Quem fez o quê"><h2>Quem fez o quê</h2>'+
-    (nomes.length?'<div class="doc-pes seg" role="group" aria-label="Filtrar por pessoa"><button type="button" class="ctl" data-docpessoa="" aria-pressed="'+!fp+'">Todos · '+R.length+'</button>'+nomes.map(function(n){var p=pes[n];return '<button type="button" class="ctl" data-docpessoa="'+esc(n)+'" aria-pressed="'+(fp===n)+'"><span class="doc-q" style="--c:'+docCor(n)+'">'+esc(n)+'</span> · '+p.n+(p.n===1?' nota':' notas')+', '+p.e+(p.e===1?' alteração':' alterações')+'</button>'}).join('')+'</div>':'')+
-    (H.length?'<div class="doc-hist">'+H.map(function(r){return '<div class="nota doc-hl"><span class="sobre">'+esc(hora(r.quando))+'</span><span><span class="doc-q" style="--c:'+docCor(docQuem(r))+'">'+esc(docQuem(r))+'</span> '+docHistDesc(r,Rt,S)+'</span></div>'}).join('')+'</div>':'<div class="vazio">Ainda ninguém deixou notas nem alterou o texto.</div>')+'</section>';
-  return h}
+  var L=docLista();
+  if(!E.docAberto||!docDoc(E.docAberto))E.docAberto=L[0]&&L[0].id||null;
+  var d=docDoc(E.docAberto);
+  var msg=E.docMsg?'<span class="dv-msg'+(/Não foi/.test(E.docMsg)?' dv-erro':'')+'" role="status">'+esc(E.docMsg)+'</span>':'';
+  var bar='<div class="dv-bar"><a class="dv-voltar" href="#gestao">← Painel</a><div class="dv-tabs" role="tablist">'+L.map(function(x){var n=docNumNotas(docEstado(x));return '<button type="button" role="tab" class="dv-tab-b" data-docabrir="'+esc(x.id)+'" aria-selected="'+(x.id===E.docAberto)+'">'+esc(x.titulo)+(n?' <span class="dv-n">'+n+'</span>':'')+'</button>'}).join('')+'</div>'+
+    '<div class="dv-dir">'+msg+'<label class="dv-chk"><input type="checkbox" data-docresolvidas="1"'+(E.docResolvidas?' checked':'')+'> Ver resolvidas</label>'+(d?'<button type="button" class="dv-bt" data-docimprimir="'+esc(d.id)+'">Imprimir</button>':'')+'<span class="dv-eu">'+(docPode()?'<span class="dv-q" style="--c:'+docCor(E.meuNome||'x')+'">'+esc(E.meuNome||'Sem nome')+'</span>':'só leitura')+'</span></div></div>';
+  if(!d)return bar+'<div class="dv-cena"><div class="dv-folha"><p class="dv-sub">Ainda não há documentos.</p></div></div>';
+  var S=docEstado(d),gerais=(S.notas['']||[]).filter(function(n){return !S.fechada[n.id]||E.docResolvidas});
+  var folha='<article class="dv-folha" id="dv-folha" aria-label="'+esc(d.titulo)+'"><h1 class="dv-tit">'+esc(d.titulo)+'</h1>'+(d.sub?'<p class="dv-sub">'+esc(d.sub)+'</p>':'')+docPlano(d).map(function(b){return docBloco(S,b)}).join('')+'</article>';
+  var dica=docPode()?'<div class="dv-dica">Selecione um texto e carregue em “Deixar nota”, ou use o <b>+</b> que aparece ao lado de cada parágrafo.</div>'+(E.docNota&&E.docNota.alvo===''?'':'<button type="button" class="dv-bt dv-geral" data-docnota="">Nota sobre o documento todo</button>'):'<div class="dv-dica">Nesta vista o documento é só de leitura.</div>';
+  var mg='<aside class="dv-margem" id="dv-margem" aria-label="Notas">'+dica+docMargem(S)+'</aside>';
+  return bar+'<div class="dv-cena">'+folha+mg+'</div><div class="dv-cena dv-cena2">'+docRegisto(d,S)+'</div>'}
+function docAlinha(){
+  var m=document.getElementById('dv-margem'),f=document.getElementById('dv-folha');if(!m||!f)return;
+  var cs=[].slice.call(m.querySelectorAll('.dv-nota'));
+  if(window.matchMedia&&window.matchMedia('(max-width:980px)').matches){cs.forEach(function(c){c.style.top=''});m.classList.remove('dv-abs');return}
+  m.classList.add('dv-abs');var base=m.getBoundingClientRect().top+window.scrollY,dica=m.querySelector('.dv-dica'),min=0,gerais=[];
+  cs.sort(function(a,b){return 0});
+  var pos=cs.map(function(c){var a=c.dataset.alvo,el=a?f.querySelector('[data-du="'+a.replace(/"/g,'')+'"]'):null;return {c:c,y:el?el.getBoundingClientRect().top+window.scrollY-base:-1}});
+  pos.forEach(function(p){if(p.y<0)p.y=0});
+  // as notas do documento todo ficam no topo, depois por ordem de aparição
+  pos.sort(function(a,b){return a.y-b.y});
+  var topo=(m.querySelector('.dv-dica')?m.querySelector('.dv-dica').offsetHeight+(m.querySelector('.dv-geral')?m.querySelector('.dv-geral').offsetHeight+8:0)+12:0);
+  min=topo;pos.forEach(function(p){var y=Math.max(p.y,min);p.c.style.top=y+'px';min=y+p.c.offsetHeight+10});
+  m.style.minHeight=Math.max(min,f.offsetHeight)+'px'}
+function docFoca(id){setTimeout(function(){var x=document.getElementById(id);if(x){x.focus();try{x.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}}},40)}
 function docGravar(o,msg){
   if(!docPode())return;
   o.quem=E.uid||null;o.quem_nome=E.meuNome||(E.uid&&E.nomes[E.uid])||'';o.quando=new Date().toISOString();
   E.docMsg='A gravar…';render(true);
-  db.doc('documentos_registo/'+docNovoId()).set(o).then(function(){E.docMsg=msg;E.docEd=E.docNota=E.docNovo=E.docLinha=null;E.docRasc={};render(true)},function(){E.docMsg='Não foi possível gravar. Verifique a ligação à internet ou se tem permissão para escrever neste painel.';render(true)})}
-function docFoca(id){setTimeout(function(){var x=document.getElementById(id);if(x){x.focus();x.scrollIntoView({block:'center',behavior:'smooth'})}},30)}
+  db.doc('documentos_registo/'+docNovoId()).set(o).then(function(){E.docMsg=msg;E.docNota=E.docResp=null;E.docRasc={};render(true);setTimeout(function(){if(E.docMsg===msg){E.docMsg='';render()}},4000)},function(){E.docMsg='Não foi possível gravar. Verifique a ligação à internet ou a permissão para escrever.';render(true)})}
 function docImprimir(id){
   var d=docDoc(id);if(!d)return;var S=docEstado(d),w=window.open('','_blank');if(!w)return;
-  function notas(u){return (S.notas[u]||[]).filter(function(n){return !S.resol[n.id]}).map(function(n){return '<div class="n"><b>Nota de '+esc(docQuem(n))+'</b> ('+esc(hora(n.quando))+'): '+esc(n.texto)+'</div>'}).join('')}
-  var c=notas('')+docPlano(d,S).filter(function(b){return !S.risc[b.id]}).map(function(b){
-    if(b.t==='tab'){var cab=b.cab||[];return '<table><thead><tr>'+cab.map(function(x){return '<th>'+esc(x)+'</th>'}).join('')+'</tr></thead><tbody>'+docLinhas(S,b).filter(function(l){return !S.risc[l.id]}).map(function(l){var nn=notas(l.id);return '<tr>'+cab.map(function(x,i){return '<td>'+esc(docTxt(S,l.id+'.'+i,l.c[i]))+'</td>'}).join('')+'</tr>'+(nn?'<tr><td colspan="'+cab.length+'">'+nn+'</td></tr>':'')}).join('')+'</tbody></table>'}
-    var t=b.t==='h1'?'h2':b.t==='h2'?'h3':'p';return '<'+t+'>'+(b.t==='li'?'• ':'')+esc(docTxt(S,b.id,b.x))+'</'+t+'>'+notas(b.id)}).join('');
-  w.document.write('<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><title>'+esc(d.titulo)+'</title><style>body{font-family:Arial,sans-serif;font-size:12px;margin:24px;color:#222;line-height:1.45}h1{font-size:20px;margin:0}h2{font-size:16px;margin:18px 0 6px;color:#3b5214}h3{font-size:13px;margin:12px 0 4px}table{border-collapse:collapse;width:100%;margin:6px 0}th,td{border-bottom:1px solid #ccc;padding:4px 6px;text-align:left;vertical-align:top}th{background:#eef2e0}.s{color:#555;font-size:11px}.n{border-left:3px solid #91B03E;padding:2px 8px;margin:4px 0;background:#f6f8f0;font-size:11px}</style></head><body><div class="s">We Garden · '+esc(d.sub||'')+' · impresso a '+esc(hora(new Date().toISOString()))+'</div><h1>'+esc(d.titulo)+'</h1>'+c+'</body></html>');
+  function notas(u){return (S.notas[u]||[]).filter(function(n){return !S.fechada[n.id]}).map(function(n){return '<div class="n"><b>'+esc(docQuem(n))+'</b> ('+esc(hora(n.quando))+')'+(n.citacao?' sobre “'+esc(docCorta(n.citacao,80))+'”':'')+': '+esc(n.texto)+(S.resp[n.id]||[]).map(function(r){return '<div class="r"><b>'+esc(docQuem(r))+'</b> ('+esc(hora(r.quando))+'): '+esc(r.texto)+'</div>'}).join('')+'</div>'}).join('')}
+  var c=notas('')+docPlano(d).map(function(b){
+    if(b.t==='tab'){var cab=b.cab||[];return '<table><thead><tr>'+cab.map(function(x){return '<th>'+esc(x)+'</th>'}).join('')+'</tr></thead><tbody>'+(b.linhas||[]).map(function(l){var nn=cab.map(function(x,i){return notas(l.id+'.'+i)}).join('');return '<tr>'+cab.map(function(x,i){return '<td>'+esc(l.c[i]||'')+'</td>'}).join('')+'</tr>'+(nn?'<tr><td colspan="'+cab.length+'">'+nn+'</td></tr>':'')}).join('')+'</tbody></table>'}
+    var t=b.t==='h1'?'h2':b.t==='h2'?'h3':'p';return '<'+t+'>'+(b.t==='li'?'• ':'')+esc(b.x)+'</'+t+'>'+notas(b.id)}).join('');
+  w.document.write('<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><title>'+esc(d.titulo)+'</title><style>body{font-family:Georgia,serif;font-size:12px;margin:28px 36px;color:#222;line-height:1.5}h1{font-size:22px;margin:0}h2{font-size:16px;margin:18px 0 6px;color:#3b5214}h3{font-size:13px;margin:12px 0 4px}p{margin:4px 0}table{border-collapse:collapse;width:100%;margin:6px 0;font-size:11px}th,td{border:1px solid #ccc;padding:4px 6px;text-align:left;vertical-align:top}th{background:#eef2e0}.s{color:#555;font-size:11px;font-family:Arial,sans-serif}.n{border-left:3px solid #E0B43B;padding:3px 8px;margin:4px 0;background:#fff8dc;font:11px Arial,sans-serif}.r{margin:3px 0 0 14px;color:#444}</style></head><body><div class="s">We Garden · '+esc(d.sub||'')+' · impresso a '+esc(hora(new Date().toISOString()))+'</div><h1>'+esc(d.titulo)+'</h1>'+c+'</body></html>');
   w.document.close();w.focus();setTimeout(function(){w.print()},300)}
 function docNomes(user){
   var ids={};(E.docReg||[]).forEach(function(r){if(!r.quem_nome&&r.quem&&!(r.quem in E.nomes))ids[r.quem]=1});ids=Object.keys(ids);
   if(user&&ids.length)user.profiles(ids).then(function(ps){ids.forEach(function(i){E.nomes[i]=(ps[i]&&ps[i].name)||''});render()},function(){})}
-document.getElementById('main').addEventListener('input',function(e){var id=e.target.id||'';if(/^(doc-|p-docl-)/.test(id))E.docRasc[id]=e.target.value});
-document.getElementById('main').addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.matches&&e.target.matches('[data-du]')){e.preventDefault();e.target.click()}});
+// botão "Deixar nota" que aparece junto ao texto selecionado
+var docBtnFl=null;
+function docSelecao(){
+  var s=window.getSelection?window.getSelection():null;if(!docBtnFl){docBtnFl=document.createElement('button');docBtnFl.type='button';docBtnFl.className='dv-flutua';docBtnFl.textContent='Deixar nota';docBtnFl.hidden=true;docBtnFl.addEventListener('mousedown',function(e){e.preventDefault()});
+    docBtnFl.addEventListener('click',function(){var p=docBtnFl._p;docBtnFl.hidden=true;if(!p)return;E.docNota={alvo:p.alvo,citacao:p.cit};E.docResp=null;E.docRasc={};E.docMsg='';try{s.removeAllRanges()}catch(x){}render(true);docFoca('doc-nota-txt')});document.body.appendChild(docBtnFl)}
+  docBtnFl.hidden=true;
+  if(rota()!=='documentos'||!docPode()||!s||s.isCollapsed||!s.rangeCount)return;
+  var t=String(s.toString()).replace(/\s+/g,' ').trim();if(t.length<2)return;
+  function bl(n){var e=n&&(n.nodeType===1?n:n.parentElement);return e&&e.closest?e.closest('#dv-folha [data-du]'):null}
+  var a=bl(s.anchorNode),b=bl(s.focusNode);if(!a||a!==b)return;
+  var r=s.getRangeAt(0).getBoundingClientRect();
+  docBtnFl._p={alvo:a.dataset.du,cit:t.slice(0,300)};
+  docBtnFl.style.left=Math.max(8,Math.min(window.innerWidth-120,r.right-40))+'px';docBtnFl.style.top=Math.max(8,r.bottom+8)+'px';docBtnFl.hidden=false}
+document.addEventListener('mouseup',function(e){if(e.target.closest&&e.target.closest('.dv-flutua'))return;setTimeout(docSelecao,10)});
+document.addEventListener('keyup',function(e){if(e.shiftKey||/Arrow/.test(e.key))setTimeout(docSelecao,10)});
+document.addEventListener('touchend',function(){setTimeout(docSelecao,350)});
+window.addEventListener('resize',function(){if(rota()==='documentos')docAlinha()});
+document.getElementById('main').addEventListener('input',function(e){var id=e.target.id||'';if(/^doc-nota-txt/.test(id))E.docRasc[id]=e.target.value});
+document.getElementById('main').addEventListener('change',function(e){if(e.target.dataset&&e.target.dataset.docresolvidas){E.docResolvidas=e.target.checked;render(true)}});
 document.getElementById('main').addEventListener('click',function(e){
   if(rota()!=='documentos')return;
-  var t=e.target,b=t.closest('button,[data-docfechar]'),dd=(b&&b.dataset)||{},d=docDoc(E.docAberto),S=d&&docEstado(d);
+  var t=e.target,b=t.closest('button,mark,.dv-nota[data-docfoco]'),dd=(b&&b.dataset)||{},d=docDoc(E.docAberto);
   function val(id){var x=document.getElementById(id);return x?String(x.value||'').trim():''}
-  function limpa(){E.docEd=E.docNota=E.docNovo=E.docLinha=null;E.docRasc={}}
-  if(dd.docabrir){E.docAberto=dd.docabrir;E.docSel=null;limpa();E.docMsg='';E.docPessoa='';render(true);window.scrollTo(0,0);return}
-  if(dd.docfechar){e.preventDefault();E.docAberto=null;E.docSel=null;limpa();E.docMsg='';render(true);window.scrollTo(0,0);return}
+  function limpa(){E.docNota=null;E.docResp=null;E.docRasc={}}
+  if(dd.docabrir){E.docAberto=dd.docabrir;limpa();E.docMsg='';E.docPessoa='';E.docFoco=null;render(true);window.scrollTo(0,0);return}
   if(dd.doccancelar){limpa();render(true);return}
   if(dd.docimprimir){docImprimir(dd.docimprimir);return}
-  if(dd.docpessoa!=null){E.docPessoa=dd.docpessoa;render(true);return}
+  if(dd.docpessoa!=null&&b&&b.hasAttribute('data-docpessoa')){E.docPessoa=dd.docpessoa;render(true);return}
   if(!d)return;
-  if(dd.doceditar){limpa();E.docEd=dd.doceditar;E.docMsg='';render(true);docFoca('doc-ed-txt');return}
-  if(dd.docnota){limpa();E.docNota=dd.docnota;E.docMsg='';render(true);docFoca('doc-nota-txt');return}
-  if(dd.docnovo){limpa();E.docNovo=dd.docnovo;E.docMsg='';render(true);docFoca('doc-novo-txt');return}
-  if(dd.doclinha){limpa();E.docLinha=dd.doclinha;E.docMsg='';render(true);docFoca('p-docl-0');return}
-  if(dd.docriscar){docGravar({doc:d.id,tipo:'riscar',alvo:dd.docriscar},'Riscado. Pode repor quando quiser.');return}
-  if(dd.docrepor){docGravar({doc:d.id,tipo:'repor',alvo:dd.docrepor},'Reposto.');return}
+  if(b&&b.hasAttribute('data-docnota')){var al=dd.docnota;limpa();E.docNota={alvo:al,citacao:''};E.docMsg='';render(true);docFoca('doc-nota-txt');return}
+  if(dd.docresp){limpa();E.docResp=dd.docresp;E.docMsg='';render(true);docFoca('doc-nota-txt-r');return}
   if(dd.docresolver){docGravar({doc:d.id,tipo:'resolver',alvo:dd.docresolver},'Nota marcada como resolvida.');return}
-  if(dd.docgravared){var u=dd.docgravared,v=val('doc-ed-txt'),ant=docOriginal(d,S,u);if(v===String(ant).trim()){limpa();render(true);return}docGravar({doc:d.id,tipo:'edicao',alvo:u,texto:v,antes:ant},'Alteração guardada.');return}
-  if(dd.docgravarnota){var nt=val('doc-nota-txt');if(!nt){docFoca('doc-nota-txt');return}docGravar({doc:d.id,tipo:'nota',alvo:dd.docgravarnota==='_g'?'':dd.docgravarnota,texto:nt},'Nota guardada.');return}
-  if(dd.docgravarnovo){var nx=val('doc-novo-txt');if(!nx){docFoca('doc-novo-txt');return}docGravar({doc:d.id,tipo:'novo',alvo:'n'+docNovoId().replace(/-/g,'').slice(0,10),depois_de:dd.docgravarnovo,t:val('doc-novo-t')||'p',texto:nx},'Texto acrescentado.');return}
-  if(dd.docgravarlinha){var tb=(d.blocos||[]).filter(function(x){return x.id===dd.docgravarlinha})[0];if(!tb)return;var cs=(tb.cab||[]).map(function(c,i){return val('p-docl-'+i)});if(!cs.some(Boolean)){docFoca('p-docl-0');return}docGravar({doc:d.id,tipo:'novo',tabela:tb.id,alvo:tb.id+'n'+docNovoId().replace(/-/g,'').slice(0,10),celulas:cs},'Linha acrescentada.');return}
-  if(b||t.closest('textarea,input,select,a,summary,.doc-notas,.doc-ed'))return;
-  var un=t.closest('[data-du]');if(un&&docPode()){var id=un.dataset.du;E.docSel=E.docSel===id?null:id;limpa();E.docMsg='';render(true)}
+  if(dd.docreabrir){docGravar({doc:d.id,tipo:'reabrir',alvo:dd.docreabrir},'Nota reaberta.');return}
+  if(dd.docgravarnota!=null&&b&&b.hasAttribute('data-docgravarnota')){var nt=val('doc-nota-txt');if(!nt){docFoca('doc-nota-txt');return}docGravar({doc:d.id,tipo:'nota',alvo:dd.docgravarnota,citacao:(E.docNota&&E.docNota.citacao)||'',texto:nt},'Nota guardada.');return}
+  if(dd.docgravarresp){var rt=val('doc-nota-txt-r');if(!rt){docFoca('doc-nota-txt-r');return}var pai=(E.docReg||[]).filter(function(x){return x.id===dd.docgravarresp})[0];docGravar({doc:d.id,tipo:'nota',alvo:pai?pai.alvo:'',resp_a:dd.docgravarresp,texto:rt},'Resposta guardada.');return}
+  var f=t.closest('[data-docfoco]');if(f&&!t.closest('textarea')){E.docFoco=E.docFoco===f.dataset.docfoco?null:f.dataset.docfoco;render(true);var alvo=f.tagName==='MARK'?document.querySelector('.dv-nota[data-docfoco="'+E.docFoco+'"]'):document.querySelector('mark[data-docfoco="'+E.docFoco+'"]');if(alvo&&alvo.scrollIntoView)try{alvo.scrollIntoView({block:'center',behavior:'smooth'})}catch(x){}}
 });
 
 /* ---------- armazém: planta, modelo 3D e controlo de stock ---------- */
@@ -1841,8 +1880,8 @@ function rPoco(v,l,cls){return '<div class="poco"><span class="'+(cls||'')+'">'+
 function rCartao(id,tit,pocos,vazio){var e=ECRAS.filter(function(x){return x[0]===id})[0];return '<section class="cartao" aria-label="'+esc(e[1])+'"><div class="cab"><h2>'+tit+'</h2><a href="#'+id+'">Ver '+esc(e[1])+'</a></div>'+(pocos?'<div class="grelha" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px">'+pocos+'</div>':'<div class="vazio">'+(vazio||'Ainda sem dados.')+'</div>')+'</section>'}
 var RESUMOS={
   armazem:function(){return rCartao('armazem','Armazém · revisão 3',rPoco('20 × 10 m','Área do armazém')+rPoco('4 racks','Racks altas de 5 m')+rPoco(String(ARM_ABERTO.length),'Pontos por decidir',ARM_ABERTO.length?'warn':''))},
-  documentos:function(){var L=docLista();if(!L.length)return rCartao('documentos','Documentos','','Ainda não há documentos.');var na=0,al=0,u=null;L.forEach(function(d){var S=docEstado(d);na+=docNumNotas(S);S.reg.forEach(function(r){if(r.tipo!=='nota'&&r.tipo!=='resolver')al++;if(!u||r.quando>u.quando)u=r})});
-    return rCartao('documentos','Documentos',rPoco(String(L.length),L.length===1?'Documento':'Documentos')+rPoco(String(na),'Notas por resolver',na?'warn':'')+rPoco(String(al),'Alterações ao texto')+rPoco(u?esc(docQuem(u)):'—',u?'Última atividade · '+esc(hora(u.quando)):'Ainda sem notas'))},
+  documentos:function(){var L=docLista();if(!L.length)return rCartao('documentos','Documentos','','Ainda não há documentos.');var na=0,nt=0,u=null;L.forEach(function(d){var S=docEstado(d);na+=docNumNotas(S);S.reg.forEach(function(r){if(r.tipo==='nota')nt++;if(!u||r.quando>u.quando)u=r})});
+    return rCartao('documentos','Documentos',rPoco(String(L.length),L.length===1?'Documento':'Documentos')+rPoco(String(na),'Notas por resolver',na?'warn':'')+rPoco(String(nt),'Notas deixadas')+rPoco(u?esc(docQuem(u)):'—',u?'Última atividade · '+esc(hora(u.quando)):'Ainda sem notas'))},
   reunioes:function(){var L=reuLista(),T=reuTodos(),h=iso(new Date()),ab=T.filter(function(x){return x.t.estado!=='feito'}),at=ab.filter(function(x){return x.t.prazo&&x.t.prazo<h});if(!L.length)return rCartao('reunioes','Reuniões de Gestão','','Ainda não há reuniões registadas.');
     return rCartao('reunioes','Reuniões de Gestão · última a '+dmy(L[0].data),rPoco(String(L.length),'Reuniões registadas')+rPoco(String(ab.length),'Próximos passos por fazer')+rPoco(String(at.length),'Com o prazo ultrapassado',at.length?'warn':'')+rPoco(String(L.filter(function(r){return !r.analise||r.reanalisar}).length),'À espera de análise')+(reuMarcadas().length?rPoco(dmy(reuMarcadas()[0].data),'Próxima reunião'):''))},
   tesouraria:function(){var u=ultimo();if(!u)return rCartao('tesouraria','Tesouraria');var bt=bancoTotal(u),sf=u.saldo_final.valor,min=E.obj.saldo_minimo;
@@ -1901,6 +1940,7 @@ function render(forcar){
   if(!forcar&&ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)&&document.getElementById('main').contains(ae)){adiado=true;return}
   adiado=false;
   var r=rota();prov=[];
+  document.body.classList.toggle('modo-doc',r==='documentos');
   desenhaMenu(r);
   var m=document.getElementById('main');
   if(r==='armazem'&&document.getElementById('armazem-frame')&&!forcar)return;
@@ -1912,6 +1952,7 @@ function render(forcar){
   var et=ECRAS.filter(function(e){return e[0]===r})[0]||GRUPOS.filter(function(g){return g[0]===r}).map(function(g){return [g[0],g[1]]})[0];document.getElementById('mtit').textContent=et?et[1]:r==='calculo'?'Como é calculado':'';
   simples(r);
   movel(r);
+  if(r==='documentos'){docAlinha();setTimeout(docAlinha,120)}
 }
 /* ---------- linguagem simples: explicação dos termos de gestão ---------- */
 // A administração não é de finanças: cada termo técnico leva um "?" que abre uma explicação curta.
