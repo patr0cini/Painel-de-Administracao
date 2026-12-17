@@ -400,6 +400,7 @@ function fonteCont(d,ch,extra){var v=serieMensal(d,ch);if(!v)return '';var com=v
   if(!c.length)return esc(d.ficheiro);
   var t='balancetes da contabilidade, '+(c.length>1?c[0].mes.toLowerCase()+' a ':'')+c[c.length-1].mes.toLowerCase()+' de '+d.ano;
   return t+(extra?' · '+extra:'')+(c.length<com.length?' · restantes meses: '+esc(d.ficheiro):'')}
+function fonteVN(r){return r&&r.semZC?'contas 71 e 72, menos '+eur0(r.zc)+' de Zcampo (Resumo Financeiro diário)':'contas 71 e 72 · inclui Zcampo'}
 function fonteBal(d,extra){var M=d.meses;return 'balancetes da contabilidade, '+(M.length>1?esc(M[0].nome.toLowerCase())+' a ':'')+esc(M[M.length-1].nome.toLowerCase())+' de '+d.ano+(extra?' · '+extra:'')}
 
 function listaAlertas(){
@@ -439,7 +440,7 @@ function vistaGeral(){
   var k='<section class="grelha" aria-label="Indicadores principais">';
   var vr=volResumo(objDoc());
   var er=volResumo(objDoc(),'ebitda');
-  if(vr&&vr.n)k+=kpi('Volume de negócios '+objDoc().ano,eur0(vr.atual),'Até '+vr.ultimo.toLowerCase()+' · '+(vr.exec>=0?'+':'−')+grp(Math.abs(vr.exec).toFixed(0))+'\u00a0€ face ao objetivo',vr.exec>=0?'ok':'warn',vr.objAno?vr.atual/vr.objAno*100:null,fonteCont(objDoc(),'volume','contas 71 e 72 · inclui Zcampo'));
+  if(vr&&vr.n)k+=kpi('Volume de negócios '+objDoc().ano+(vr.semZC?' sem Zcampo':''),eur0(vr.atual),'Até '+vr.ultimo.toLowerCase()+' · '+(vr.exec>=0?'+':'−')+grp(Math.abs(vr.exec).toFixed(0))+'\u00a0€ face ao objetivo',vr.exec>=0?'ok':'warn',vr.objAno?vr.atual/vr.objAno*100:null,fonteCont(objDoc(),'volume',fonteVN(vr)));
   if(er&&er.n)k+=kpi('EBITDA '+objDoc().ano,eur0(er.atual),'Até '+er.ultimo.toLowerCase()+' · '+(er.exec>=0?'+':'−')+grp(Math.abs(er.exec).toFixed(0))+'\u00a0€ face ao objetivo',er.exec>=0?'ok':'warn',null,fonteCont(objDoc(),'ebitda','compras contadas como gasto'));
   var fu=fatUlt();if(fu&&fu.faturacao.ano.ate&&+fu.faturacao.ano.ate.slice(0,4)===hoje.getFullYear()){var ft=fatSemZC(fu.faturacao.ano);k+=kpi('Faturação '+hoje.getFullYear()+' sem Zcampo',v(eur0(ft),pCalc('Faturação sem Zcampo · '+eur(ft),'Resumo de Faturação s/IVA: total menos a série Zcampo',fu)),'até '+dm(fu.data)+' · <a href="#faturacao">ver por área</a>','',null,fonteFat(fu,fu.faturacao.ano))}
   k+=kpi('Saldo bancário total',v(eur0(bt),pCalc('Saldo bancário total · '+eur(bt),'Soma das linhas de “Saldos Bancários”: '+u.bancos.map(function(b){return b.nome}).join(' + '),u)),ant?dif(bt-bancoTotal(ant))+' face a '+dm(ant.data):'sem comparação',ant?tom(bt-bancoTotal(ant),true):'',null,fonteDia(u,'Saldos Bancários'));
@@ -612,7 +613,7 @@ function obras(){
 
 function calculo(){
   return cabecalho('Definições dos indicadores','Como é calculado')+'<section class="cartao" aria-label="Dicionário"><h2>Dicionário em linguagem simples</h2><div class="sobre" style="margin-bottom:8px">Os termos de gestão que aparecem no painel. Em cada ecrã, o “?” ao lado de um termo abre a mesma explicação.</div><dl>'+GLOSS.slice().sort(function(a,b){return a[1].localeCompare(b[1],'pt')}).map(function(g){return '<dt>'+esc(g[1])+'</dt><dd>'+esc(g[2])+'</dd>'}).join('')+'</dl></section><section class="cartao"><h2>Como cada número é calculado</h2><dl>'+
-  '<dt>Faturação por área</dt><dd>Tabelas “Resumo de Faturação s/IVA” e “Resumo Comparativo de Faturação s/IVA” da última folha do resumo financeiro, por série: OB obras (construção), JA manutenção (avenças), OI outras intervenções (obras pequenas que não são avenças), AL Alojamento Local Pés n’Areia. A série ZC (Zcampo) nunca conta: faturamos em nome da Zcampo e o dinheiro entra e sai logo. A faturação de cada mês é o acumulado do ano no fim desse mês menos o do mês anterior. Os objetivos “Faturação obra” e “Faturação manutenção” usam as séries OB e JA.</dd>'+
+  '<dt>Faturação por área</dt><dd>Tabelas “Resumo de Faturação s/IVA” e “Resumo Comparativo de Faturação s/IVA” da última folha do resumo financeiro, por série: OB obras (construção), JA manutenção (avenças), OI outras intervenções (obras pequenas que não são avenças), AL Alojamento Local Pés n’Areia. A série ZC (Zcampo) nunca conta: faturamos em nome da Zcampo e o dinheiro entra e sai logo. A faturação de cada mês é o acumulado do ano no fim desse mês menos o do mês anterior. Os objetivos “Faturação obra” e “Faturação manutenção” usam as séries OB e JA.</dd><dt>Volume de negócios face ao objetivo</dt><dd>O objetivo foi definido sem a Zcampo. O realizado de cada mês é o volume de negócios do balancete (contas 71 e 72) menos a Zcampo faturada nesse mês, lida do resumo financeiro. No ecrã Contabilidade o volume de negócios é o oficial, com a Zcampo.</dd>'+
   '<dt>Saldo bancário total</dt><dd>Soma de todas as linhas do bloco “Saldos Bancários” da última folha do resumo financeiro, incluindo os depósitos a prazo.</dd>'+
   '<dt>Saldo final</dt><dd>Valor “Saldo Final” da última folha. É verificado contra o cálculo: bancos + a receber − todas as linhas de “Valor a Pagar”. Se divergir, aparece um aviso.</dd>'+
   '<dt>A pagar</dt><dd>Soma das linhas de “Valor a Pagar” da última folha. Cada linha é classificada pelo rótulo: fornecedores, impostos, salários, seguros ou outros.</dd>'+
@@ -985,30 +986,50 @@ function realizado(k){
   else if(k==='margem_avenca'){var md2=E.man[a];if(md2){var T2=manTotais(manAvencas(md2));r.v=T2.margem;var nb=(manAvencas(md2)).filter(function(x){return x.margem!=null&&x.margem<manLimite()}).length;r.nota='Margem acumulada das avenças · '+nb+' abaixo do limite'}}
   return r;
 }
+function zcMeses(ano){
+  // Zcampo faturada em cada mês: acumulado da série ZC no fim do mês menos o do mês anterior.
+  // O fim do mês é a tabela cujo total bate com a soma dos meses; sem ela, a última folha desse mês.
+  var L=E.dias.filter(function(z){return z.data.slice(0,4)==String(ano)&&z.faturacao}),r={};
+  if(!L.length)return r;
+  function zc(b){var x=fatMapa(b).ZC;return x&&x.v!=null?x.v:null}
+  var meses=null,i;for(i=L.length-1;i>=0&&!meses;i--){var q=L[i].faturacao.meses;if(q&&q.linhas&&q.linhas.length)meses=q.linhas}
+  var soma=0,ant=0,n=+L[L.length-1].data.slice(5,7);
+  for(var m=1;m<=n;m++){
+    var fim=ano+'-'+('0'+m).slice(-2)+'-31',cum=null,lm=meses&&meses[m-1];
+    soma=lm&&soma!=null?soma+(lm[1]||0):null;
+    if(soma!=null)L.forEach(function(z){['ano','fecho'].forEach(function(k){var b=z.faturacao[k];if(b&&b.total&&Math.abs(b.total.valor-soma)<1&&zc(b)!=null)cum=zc(b)})});
+    if(cum==null)L.forEach(function(z){var b=z.faturacao.ano;if(b&&b.ate&&b.ate.slice(0,4)==String(ano)&&b.ate<=fim&&zc(b)!=null)cum=zc(b)});
+    if(cum==null)break;
+    r[m]=Math.round((cum-ant)*100)/100;ant=cum;
+  }
+  return r;
+}
 function serieMensal(d,ch){
-  // objetivo e ano anterior vêm do ficheiro de objetivos; o realizado vem dos balancetes quando existem
+  // objetivo e ano anterior vêm do ficheiro de objetivos; o realizado vem dos balancetes quando existem.
+  // O objetivo de volume de negócios foi definido sem a Zcampo, por isso ela sai do realizado.
   var v=d&&d[ch||'volume'];if(!v||!v.length)return null;
   var c=E.cont[d.ano],k=(ch||'volume')==='volume'?'vn':'ebitda',pm={};if(c)c.meses.forEach(function(m){pm[m.mes]=m});
   var ea=E.ewp[d.ano]&&E.ewp[d.ano][k==='ebitda'?'ebitda_anterior':'vn_anterior'];
-  return v.map(function(x,i){var m=pm[i+1],y=ea&&ea[i]!=null?Object.assign({},x,{anterior:ea[i]}):x;return m?Object.assign({},y,{atual:m[k],contab:true}):y});
+  var Z=k==='vn'?zcMeses(d.ano):{};
+  return v.map(function(x,i){var m=pm[i+1],z=Z[i+1],y=ea&&ea[i]!=null?Object.assign({},x,{anterior:ea[i]}):x;if(m)y=Object.assign({},y,{atual:m[k],contab:true});return y.atual!=null&&z!=null?Object.assign({},y,{atual:y.atual-z,zc:z}):y});
 }
 function volResumo(d,ch){
   var v=serieMensal(d,ch);if(!v)return null;
-  var com=v.filter(function(x){return x.atual!=null}),r={n:com.length,atual:0,obj:0,ant:0,objAno:0,antAno:0,ultimo:com.length?com[com.length-1].mes:null};
-  com.forEach(function(x){r.atual+=x.atual;r.obj+=x.objetivo||0;r.ant+=x.anterior||0});v.forEach(function(x){r.objAno+=x.objetivo||0;r.antAno+=x.anterior||0});
+  var com=v.filter(function(x){return x.atual!=null}),r={n:com.length,atual:0,obj:0,ant:0,objAno:0,antAno:0,zc:0,semZC:com.length>0&&com.every(function(x){return x.zc!=null}),ultimo:com.length?com[com.length-1].mes:null};
+  com.forEach(function(x){r.atual+=x.atual;r.zc+=x.zc||0;r.obj+=x.objetivo||0;r.ant+=x.anterior||0});v.forEach(function(x){r.objAno+=x.objetivo||0;r.antAno+=x.anterior||0});
   r.exec=r.atual-r.obj;return r;
 }
 function volumeTabela(d,ch,titulo){
   ch=ch||'volume';var v=serieMensal(d,ch),r=volResumo(d,ch);if(!r)return '';var nc=v.filter(function(x){return x.contab}).length;
   function sinal(n){return n==null?'—':(n>=0?'+':'−')+grp(Math.abs(n).toFixed(0))+'\u00a0€'}
   var mx=Math.max.apply(null,v.map(function(x){return Math.max(Math.abs(x.atual||0),Math.abs(x.objetivo||0),Math.abs(x.anterior||0))}))||1;
-  return '<section class="cartao" aria-label="'+esc(titulo||'Volume de negócios')+'"><div class="cab"><div><div class="sobre">Empresa · folha “'+esc(d['folha_'+ch])+'”</div><h2>'+esc(titulo||'Volume de negócios')+' mensal</h2></div><span class="tag '+(r.exec>=0?'t-curso':'t-aviso')+'">'+(r.n?'execução '+sinal(r.exec)+' até '+esc(r.ultimo.toLowerCase()):'sem meses fechados')+'</span></div><div class="rolo"><table style="min-width:640px"><thead><tr><th>Mês</th><th class="r">'+(d.ano-1)+'</th><th class="r">'+d.ano+'</th><th style="width:22%"></th><th class="r">Objetivo</th><th class="r">Execução</th></tr></thead><tbody>'+v.map(function(x){var e=x.atual!=null&&x.objetivo!=null?x.atual-x.objetivo:null;
+  return '<section class="cartao" aria-label="'+esc(titulo||'Volume de negócios')+'"><div class="cab"><div><div class="sobre">Empresa · folha “'+esc(d['folha_'+ch])+'”</div><h2>'+esc(titulo||'Volume de negócios')+' mensal</h2></div><span class="tag '+(r.exec>=0?'t-curso':'t-aviso')+'">'+(r.n?'execução '+sinal(r.exec)+' até '+esc(r.ultimo.toLowerCase()):'sem meses fechados')+'</span></div><div class="rolo"><table style="min-width:640px"><thead><tr><th>Mês</th><th class="r">'+(d.ano-1)+(ch==='volume'&&r.semZC?'<br><small>com Zcampo</small>':'')+'</th><th class="r">'+d.ano+(ch==='volume'&&r.semZC?'<br><small>sem Zcampo</small>':'')+'</th><th style="width:22%"></th><th class="r">Objetivo</th><th class="r">Execução</th></tr></thead><tbody>'+v.map(function(x){var e=x.atual!=null&&x.objetivo!=null?x.atual-x.objetivo:null;
     return '<tr><td>'+esc(x.mes)+'</td><td class="r mute">'+(x.anterior==null?'—':eur0(x.anterior))+'</td><td class="r" style="font-weight:600">'+(x.atual==null?'<span class="mute">—</span>':eur0(x.atual))+'</td><td><div class="barra" title="'+d.ano+' face ao objetivo"><i style="width:'+(Math.abs(x.atual||0)/mx*100).toFixed(1)+'%;background:var(--'+((x.atual||0)<0||(e!=null&&e<0)?'aviso-linha':'verde')+')"></i></div></td><td class="r">'+(x.objetivo==null?'—':eur0(x.objetivo))+'</td><td class="r '+(e==null?'mute':e>=0?'ok':'warn')+'">'+sinal(e)+'</td></tr>'}).join('')+
-    '<tr class="total"><td>Total</td><td class="r">'+eur0(r.antAno)+'</td><td class="r">'+eur0(r.atual)+'</td><td></td><td class="r">'+eur0(r.objAno)+'</td><td class="r '+(r.exec>=0?'ok':'warn')+'">'+sinal(r.exec)+'</td></tr></tbody></table></div><div class="sobre">'+(nc?'Os valores de '+d.ano+' vêm dos balancetes da contabilidade ('+nc+(nc===1?' mês':' meses')+'). ':'')+'Execução = '+d.ano+' − objetivo, só nos meses com valor de '+d.ano+'. Objetivo acumulado até '+esc((r.ultimo||'').toLowerCase())+': '+eur0(r.obj)+' · mesmo período de '+(d.ano-1)+': '+eur0(r.ant)+'.</div></section>';
+    '<tr class="total"><td>Total</td><td class="r">'+eur0(r.antAno)+'</td><td class="r">'+eur0(r.atual)+'</td><td></td><td class="r">'+eur0(r.objAno)+'</td><td class="r '+(r.exec>=0?'ok':'warn')+'">'+sinal(r.exec)+'</td></tr></tbody></table></div><div class="sobre">'+(nc?'Os valores de '+d.ano+' vêm dos balancetes da contabilidade ('+nc+(nc===1?' mês':' meses')+'). ':'')+'Execução = '+d.ano+' − objetivo, só nos meses com valor de '+d.ano+'. Objetivo acumulado até '+esc((r.ultimo||'').toLowerCase())+': '+eur0(r.obj)+' · mesmo período de '+(d.ano-1)+': '+eur0(r.ant)+(ch==='volume'&&r.semZC?' (com Zcampo). O objetivo foi definido sem a Zcampo, por isso '+d.ano+' é o valor dos balancetes menos a Zcampo de cada mês. '+(d.ano-1)+' inclui a Zcampo: não há registo mês a mês para a separar':'')+'.</div></section>';
 }
 function objetivosEcra(){
   var d=objDoc();
-  var h=cabecalho(d?'Fonte dos objetivos: '+esc(d.ficheiro)+' · lido em '+esc(hora(d.lido_em))+(fonteCont(d,'volume')?'<br>Fonte do realizado: '+fonteCont(d,'volume','o volume de negócios inclui Zcampo'):''):'Fonte: Objetivos.xlsx','Objetivos'+(d?' · '+d.ano:''),'<a class="ctl" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit" href="'+SP_OBJ+'" target="_blank" rel="noopener">Abrir o ficheiro de objetivos</a>');
+  var h=cabecalho(d?'Fonte dos objetivos: '+esc(d.ficheiro)+' · lido em '+esc(hora(d.lido_em))+(fonteCont(d,'volume')?'<br>Fonte do realizado: '+fonteCont(d,'volume',fonteVN(volResumo(d))):''):'Fonte: Objetivos.xlsx','Objetivos'+(d?' · '+d.ano:''),'<a class="ctl" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit" href="'+SP_OBJ+'" target="_blank" rel="noopener">Abrir o ficheiro de objetivos</a>');
   if(!d)return h+'<div class="cartao"><div class="vazio">O ficheiro de objetivos ainda não foi lido.</div></div>';
   var sem=(d.linhas||[]).filter(function(l){return l.meta_anual==null}).length;
   var c=(d.linhas||[]).map(function(l){
@@ -1056,7 +1077,7 @@ function exportarPdf(){
     lin('Avenças com horas registadas',T.n+' · '+eur0(T.fat)+' por mês');lin('Margem acumulada',pct(T.margem));lin('Horas realizadas / previstas',horas(T.h)+' / '+horas(T.ideal));lin('Avenças com margem abaixo de '+manLimite()+' %',String(nb));lin('Avenças em dívida',eur(md.total_divida))}
   if(E.ferias.length||E.fed.length){var fora=foraNaSemana();tit('Fora esta semana · '+fora.length);if(!fora.length)lin('Ninguém fora esta semana.');fora.forEach(function(f){lin(f.nome+((f.p&&nomeEq(f.p))?' · '+nomeEq(f.p):''),f.l.length?f.l.map(function(x){return rotTipo(x)+' '+intervalo(x)+(x.confirmar?' (por confirmar)':'')}).join('; '):f.estado)})}
   var cd=contDoc();if(cd){var cu=cd.meses[cd.meses.length-1];tit('Contabilidade · até '+cu.nome.toLowerCase()+' de '+cd.ano);lin('Volume de negócios',eur0(cu.vn_acum));lin('EBITDA (compras como gasto)',eur0(cu.ebitda_acum)+' · margem '+pv(cu.ebitda_acum,cu.vn_acum));lin('Gastos com pessoal',eur0(cu.pessoal_acum)+' · '+pv(cu.pessoal_acum,cu.vn_acum));lin('Serviços externos',eur0(cu.fse_acum));lin('Resultado antes de impostos',eur0(cu.resultado_acum));lin('Clientes por receber / fornecedores por pagar',eur0(cd.clientes_total)+' / '+eur0(cd.fornecedores_total))}
-  var od=objDoc();if(od){tit('Objetivos · '+od.ano);[['volume','Volume de negócios'],['ebitda','EBITDA']].forEach(function(q){var vp=volResumo(od,q[0]);if(vp&&vp.n)lin(q[1]+' até '+vp.ultimo.toLowerCase(),eur0(vp.atual)+' · objetivo '+eur0(vp.obj)+' · execução '+(vp.exec>=0?'+':'-')+eur0(Math.abs(vp.exec)))});(od.linhas||[]).forEach(function(l){var kk=objChave(l),r=kk?realizado(kk):{v:null},pc=l.unidade.indexOf('%')>=0,f=pc?pct:eur0;lin(l.area+' · '+l.indicador,'meta '+(l.meta_anual==null?'por definir':f(l.meta_anual))+' · realizado '+(r.v==null?'sem dados':f(r.v)))})}
+  var od=objDoc();if(od){tit('Objetivos · '+od.ano);[['volume','Volume de negócios'],['ebitda','EBITDA']].forEach(function(q){var vp=volResumo(od,q[0]);if(vp&&vp.n)lin(q[1]+(q[0]==='volume'&&vp.semZC?' sem Zcampo':'')+' até '+vp.ultimo.toLowerCase(),eur0(vp.atual)+' · objetivo '+eur0(vp.obj)+' · execução '+(vp.exec>=0?'+':'-')+eur0(Math.abs(vp.exec)))});(od.linhas||[]).forEach(function(l){var kk=objChave(l),r=kk?realizado(kk):{v:null},pc=l.unidade.indexOf('%')>=0,f=pc?pct:eur0;lin(l.area+' · '+l.indicador,'meta '+(l.meta_anual==null?'por definir':f(l.meta_anual))+' · realizado '+(r.v==null?'sem dados':f(r.v)))})}
   var np=doc.getNumberOfPages();for(var i=1;i<=np;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(120,120,120);doc.text('We Garden · Loja do Campo, Lda · página '+i+' de '+np,W/2,291,{align:'center'})}
   diz('A preparar o PDF…');
   E.dl.save({filename:'Painel-Administracao-'+iso(hoje)+'.pdf',data:doc.output('arraybuffer')}).then(function(){diz('PDF guardado.')},function(e){diz(e&&e.code==='declined'?'Exportação cancelada.':'Não foi possível exportar o PDF.')});
@@ -1092,7 +1113,7 @@ function analiseContab(d){
   if(d.fornecedores&&d.fornecedores.length){var f1=d.fornecedores[0];o.push(['Um fornecedor concentra a dívida a fornecedores',esc(f1.nome)+' tem '+eur0(f1.saldo)+' por pagar, '+pv(f1.saldo,d.fornecedores_total)+' dos '+eur0(d.fornecedores_total)+' em dívida a fornecedores.'])}
   var liq=b.caixa+b.depositos_ordem+b.depositos_prazo,liq0=p.balanco.caixa+p.balanco.depositos_ordem+p.balanco.depositos_prazo;
   o.push(['Liquidez de '+eur0(liq)+' no fim de '+esc(u.nome.toLowerCase()),eur0(b.depositos_prazo)+' estão em depósitos a prazo. Desde o fim de janeiro a liquidez '+(liq>=liq0?'subiu ':'desceu ')+eur0(Math.abs(liq-liq0))+'. No passivo, os sócios têm '+eur0(b.socios)+' emprestados à empresa e a dívida bancária é de '+eur0(b.financiamentos_bancos)+'.']);
-  var od=objDoc(),vr=od&&volResumo(od);if(vr&&vr.n)o.push(['Volume de negócios '+(vr.exec>=0?'acima':'abaixo')+' do objetivo','Até '+esc(vr.ultimo.toLowerCase())+' a empresa faturou '+eur0(vr.atual)+' para um objetivo acumulado de '+eur0(vr.obj)+' ('+(vr.exec>=0?'+':'−')+eur0(Math.abs(vr.exec))+'). Para cumprir o objetivo anual de '+eur0(vr.objAno)+' faltam '+eur0(vr.objAno-vr.atual)+' nos meses que restam.']);
+  var od=objDoc(),vr=od&&volResumo(od);if(vr&&vr.n)o.push(['Volume de negócios '+(vr.exec>=0?'acima':'abaixo')+' do objetivo','Até '+esc(vr.ultimo.toLowerCase())+(vr.semZC?', sem contar a Zcampo,':'')+' a empresa faturou '+eur0(vr.atual)+' para um objetivo acumulado de '+eur0(vr.obj)+' ('+(vr.exec>=0?'+':'−')+eur0(Math.abs(vr.exec))+'). Para cumprir o objetivo anual de '+eur0(vr.objAno)+' faltam '+eur0(vr.objAno-vr.atual)+' nos meses que restam.']);
   var fim=d.ano+'-'+('0'+u.mes).slice(-2)+'-31',ini=d.ano+'-'+('0'+u.mes).slice(-2)+'-01',ft=null;E.dias.forEach(function(x){if(x.data>=ini&&x.data<=fim)ft=x});
   if(ft){var bt=bancoTotal(ft),dif=bt-(b.depositos_ordem+b.depositos_prazo),cl=soma(ft.receber);o.push(['Contabilidade e mapa de tesouraria '+(Math.abs(dif)<1000?'batem certo nos bancos':'diferem nos bancos'),'No fim de '+esc(u.nome.toLowerCase())+' o balancete tem '+eur0(b.depositos_ordem+b.depositos_prazo)+' em bancos; a folha de '+dmy(ft.data)+' do resumo financeiro tem '+eur0(bt)+' (diferença de '+eur0(Math.abs(dif))+'). Em clientes, o balancete tem '+eur0(b.clientes)+' e o resumo '+eur0(cl)+'.'])}
   (d.ajustes||[]).forEach(function(a){o.push(['Lançamentos feitos depois do fecho do mês',eur0(a.valor)+' de '+esc(a.natureza)+' contam no acumulado mas não aparecem em nenhum mês: foram lançados depois de exportado o balancete desse mês.'])});
