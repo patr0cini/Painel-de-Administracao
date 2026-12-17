@@ -17,8 +17,10 @@
   var ES='width:100%;min-height:44px;border-radius:8px;border:1px solid #C9D2B8;padding:0 10px;font:inherit;margin:4px 0 12px;box-sizing:border-box';
   var BT='width:100%;min-height:44px;border-radius:8px;border:0;background:#4E6B16;color:#fff;font:inherit;font-weight:600;cursor:pointer';
   function entrada(msg){
-    var c=caixa('<form id="pa-form"><label for="pa-email">Email</label><input id="pa-email" type="email" autocomplete="username" required style="'+ES+'"><label for="pa-pal">Palavra-passe</label><input id="pa-pal" type="password" autocomplete="current-password" style="'+ES+'"><button type="submit" style="'+BT+'">Entrar</button><button type="button" id="pa-link" style="'+BT+';background:none;color:#4E6B16;font-weight:400;margin-top:6px">Receber uma ligação de entrada por email</button><div id="pa-msg" role="status" style="margin-top:10px;color:#8A3F06">'+(msg||'')+'</div></form>');
+    var c=caixa((cfg.microsoft?'<button type="button" id="pa-ms" style="'+BT+'">Entrar com Microsoft 365</button><div style="text-align:center;color:#5A5B5D;font-size:14px;margin:16px 0 12px">ou com email</div>':'')+'<form id="pa-form"><label for="pa-email">Email</label><input id="pa-email" type="email" autocomplete="username" required style="'+ES+'"><label for="pa-pal">Palavra-passe</label><input id="pa-pal" type="password" autocomplete="current-password" style="'+ES+'"><button type="submit" style="'+BT+'">Entrar</button><button type="button" id="pa-link" style="'+BT+';background:none;color:#4E6B16;font-weight:400;margin-top:6px">Receber uma ligação de entrada por email</button><div id="pa-msg" role="status" style="margin-top:10px;color:#8A3F06">'+(msg||'')+'</div></form>');
     var m=el('pa-msg');
+    if(cfg.microsoft)el('pa-ms').addEventListener('click',function(){m.textContent='A abrir a Microsoft…';
+      sb.auth.signInWithOAuth({provider:'azure',options:{scopes:'email',redirectTo:location.origin+location.pathname}}).then(function(r){if(r.error)m.textContent='Não foi possível abrir a entrada com a Microsoft.'})});
     el('pa-form').addEventListener('submit',function(e){e.preventDefault();m.textContent='A entrar…';
       sb.auth.signInWithPassword({email:el('pa-email').value.trim(),password:el('pa-pal').value}).then(function(r){if(r.error)m.textContent='Email ou palavra-passe errados.'})});
     el('pa-link').addEventListener('click',function(){var em=el('pa-email').value.trim();if(!em){m.textContent='Escreva primeiro o email.';return}m.textContent='A enviar…';
@@ -37,7 +39,7 @@
     if(!s){eu=null;perfil=null;entrada();return}
     if(eu&&eu.id===s.user.id)return;
     eu=s.user;
-    sb.from(U).select('email,nome,pode_editar').then(function(r){
+    sb.from(U).select('*').then(function(r){
       var L=r.data||[],meu=(eu.email||'').toLowerCase();
       L.forEach(function(x){nomes[x.email.toLowerCase()]=x.nome||x.email});
       perfil=L.filter(function(x){return x.email.toLowerCase()===meu})[0]||null;
@@ -99,6 +101,8 @@
   var user={
     id:function(){return eu.email},
     canEdit:function(){return !!(perfil&&perfil.pode_editar)},
+    // sem a coluna 'papel' (antes de correr supabase-acessos.sql) toda a gente da lista é direção, como até aqui
+    papel:function(){return perfil.papel==null?'direcao':perfil.papel},
     profiles:function(ids){var o={};ids.forEach(function(i){o[i]={name:nomes[String(i).toLowerCase()]||''}});return Promise.resolve(o)}
   };
   var downloads={save:function(o){

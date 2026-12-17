@@ -364,6 +364,17 @@ body:not(.modo-doc) main details.cartao.sug{padding:14px 24px}
 @media (max-width:560px){main .grelha.vk,main .grelha.vk[data-n]{grid-template-columns:minmax(0,1fr);gap:10px}.kpi.vk-h .n{font-size:28px}.abas button{padding:8px 13px;font-size:14px}}
 
 @media (max-width:700px){body:not(.modo-doc) main section.grelha.vk,body:not(.modo-doc) main section.grelha.vk[data-n]{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px}body:not(.modo-doc) main section.grelha.vk>.kpi.vk-h{grid-column:1/-1}}
+.rw-botao{min-height:44px}
+.rw{position:fixed;inset:0;z-index:1000;background:rgba(15,20,12,.6);display:flex;align-items:center;justify-content:center;padding:16px}
+.rw-caixa{background:var(--cartao);border-radius:20px;padding:16px;width:min(400px,100%);max-height:calc(100dvh - 32px);overflow:auto;display:flex;flex-direction:column;gap:12px}
+.rw-caixa img{display:block;width:100%;height:auto;border-radius:12px}
+.rw-caixa p{margin:0;font-size:14px}
+.rw-msg:empty{display:none}
+.rw-aviso{background:var(--erva);border-radius:10px;padding:10px 12px}
+.rw-bts{display:flex;flex-direction:column;gap:8px}
+.rw-p,.rw-s{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:99px;font:inherit;font-size:15px;cursor:pointer;text-decoration:none;border:1px solid var(--linha);background:var(--cartao);color:inherit}
+.rw-p{background:var(--noite);border-color:var(--noite);color:var(--noite-txt);font-weight:600}
+
 </style>
 </head>
 <body>
@@ -394,8 +405,11 @@ var ECRAS=[['geral','Vista geral'],['tesouraria','Tesouraria'],['faturacao','Fat
 var GRUPOS=[['financas','Finanças',['tesouraria','faturacao','contabilidade','objetivos']],['producao','Produção / Comercial',['obras','comercial','manutencao']],['rh','Recursos Humanos',['pessoas','ferias','ponto','salarios']],['gestao','Gestão',['reunioes','documentos','armazem','orcamento','pme','melhoria']]];
 var MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 var TIPOS={materiais:'Materiais e subempreitadas',pessoal:'Pessoal',transportes:'Transportes',estrutura:'Custos de estrutura',irc:'IRC'};
-var E={docs:[],docReg:[],docAberto:null,docNota:null,docResp:null,docFoco:null,docResolvidas:false,docMsg:'',docPessoa:'',docRasc:{},meuNome:'',relc:{},reu:[],reuForm:null,reuMsg:'',pme:null,ewp:{},ponto:{},dobras:{},kpis:{},mel:{},melMsg:'',melLv:'',melEst:'',orc:{},orcMsg:'',plan:{},mVista:'rent',manObra:{},cli:[],sal:{},cont:{},objs:{},dl:null,man:{},mAno:null,mEq:'',mLim:30,com:{},pipe:null,cAno:null,cq:'',cProg:'',cResp:'',cGrau:'',cLim:40,fed:[],fsel:null,fform:{},fmsg:'',fmsgErro:false,fLista:[],eqAbrir:false,eqr:{},eqmsg:'',apagar:null,apagarEq:null,pessoas:[],equipas:[],ferias:[],pv:'org',psel:null,rasc:null,pmsg:'',fMes:null,fTodos:false,fEq:'',nomes:{},uid:null,dias:[],obras:[],estados:{},obj:{},log:[],pronto:false,erro:null,podeEditar:false,periodo:90,fEstado:'Todas',fAno:'',sel:null};
+var E={docs:[],docReg:[],docAberto:null,docNota:null,docResp:null,docFoco:null,docResolvidas:false,docMsg:'',docPessoa:'',docRasc:{},meuNome:'',relc:{},reu:[],reuForm:null,reuMsg:'',pme:null,ewp:{},ponto:{},dobras:{},kpis:{},mel:{},melMsg:'',melLv:'',melEst:'',orc:{},orcMsg:'',plan:{},mVista:'rent',manObra:{},cli:[],sal:{},cont:{},objs:{},dl:null,man:{},mAno:null,mEq:'',mLim:30,com:{},pipe:null,cAno:null,cq:'',cProg:'',cResp:'',cGrau:'',cLim:40,fed:[],fsel:null,fform:{},fmsg:'',fmsgErro:false,fLista:[],eqAbrir:false,eqr:{},eqmsg:'',apagar:null,apagarEq:null,pessoas:[],equipas:[],ferias:[],pv:'org',psel:null,rasc:null,pmsg:'',fMes:null,fTodos:false,fEq:'',nomes:{},uid:null,dias:[],obras:[],estados:{},obj:{},log:[],pronto:false,erro:null,podeEditar:false,papel:'direcao',periodo:90,fEstado:'Todas',fAno:'',sel:null};
 var db=null,prov=[];
+/* Acessos por função. Isto só arruma o que se vê: quem decide o que cada pessoa pode ler é a base de dados (web/supabase-acessos.sql). */
+var SO_DIRECAO=['gestao','reunioes','documentos','armazem','orcamento','pme','melhoria'];
+function podeVer(id){return E.papel==='direcao'||SO_DIRECAO.indexOf(id)<0}
 
 /* ---------- formatação ---------- */
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -601,15 +615,88 @@ function vgAreas(u){
 function vistaGeral(){
   var hoje=new Date(),seg=segunda(hoje),sex=new Date(seg.getTime()+4*864e5);
   var per=seg.getMonth()===sex.getMonth()?seg.getDate()+' a '+sex.getDate()+' de '+MESES[sex.getMonth()]:seg.getDate()+' de '+MESES[seg.getMonth()]+' a '+sex.getDate()+' de '+MESES[sex.getMonth()];
-  var h=cabecalho('Semana '+semana(hoje)+' · '+per+' de '+sex.getFullYear(),'Vista geral',E.dl&&window.jspdf?'<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="sobre" id="pdf-msg"></span><button type="button" class="ctl" style="min-height:44px" id="pdf">Exportar PDF</button></div>':'');
+  var h=cabecalho('Semana '+semana(hoje)+' · '+per+' de '+sex.getFullYear(),'Vista geral','<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="sobre" id="pdf-msg"></span>'+rwBotao()+(E.dl&&window.jspdf?'<button type="button" class="ctl" style="min-height:44px" id="pdf">Exportar PDF</button>':'')+'</div>');
   var u=ultimo();if(!u)return h+semDados();
   return h+'<div class="vg"><div class="vg-topo">'+vgDinheiro(u)+vgAno()+'</div>'+vgMeses()+vgLista()+vgAreas(u)+'</div>';
 }
 
+/* ---------- resumo financeiro em imagem, para enviar no WhatsApp (só no site) ---------- */
+function rwPode(){return /(^|\.)wegarden\.pt$|github\.io$|^localhost$/.test(location.hostname)&&!!ultimo()}
+function rwBotao(){return rwPode()?'<button type="button" class="ctl rw-botao" data-rw>Enviar resumo</button>':''}
+var RW_DIAS=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+function rwNome(n){n=String(n).trim();if(/^millen/i.test(n))return 'Millennium BCP';if(/^ccam$/i.test(n))return 'Crédito Agrícola';if(/^ccam dep/i.test(n))return 'Depósito a prazo Crédito Agrícola';if(/^bcp dep/i.test(n))return 'Depósito a prazo BCP';return n}
+function rwDesenhar(u){
+  var i=E.dias.indexOf(u),ant=i>0?E.dias[i-1]:null,fu=fatUlt(),d=pd(u.data);
+  var bancos=u.bancos.filter(function(b){return b.valor==null||Math.abs(b.valor)>=0.5});
+  var linhas=u.receber.map(function(x){return ['+ '+(/^clientes$/i.test(x.nome.trim())?'Os clientes devem-nos':x.nome.trim()),x.valor]})
+    .concat(u.pagar.map(function(x){return ['− '+x.nome.trim(),x.valor]}));
+  var W=360,P=20,H=60+95+bancos.length*22+26+linhas.length*27+12+80+112+34,K=3;
+  var cv=document.createElement('canvas');cv.width=W*K;cv.height=H*K;
+  var c=cv.getContext('2d');c.scale(K,K);
+  var FB="'Source Sans 3',-apple-system,sans-serif",FT="Jost,"+FB;
+  c.fillStyle='#1E2B19';c.fillRect(0,0,W,H);
+  function txt(t,x,y,tam,cor,peso,fam,dir,max){c.font=(peso||400)+' '+tam+'px '+(fam||FB);c.fillStyle=cor;c.textAlign=dir||'left';t=String(t);
+    if(max&&c.measureText(t).width>max){while(t.length>3&&c.measureText(t+'…').width>max)t=t.slice(0,-1);t=t.replace(/\s+$/,'')+'…'}c.fillText(t,x,y);return c.measureText(t).width}
+  function caixa(x,y,w,h,r,cor){c.fillStyle=cor;c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();c.fill()}
+  var y=32,M='#AEBB9C',T='#F1F5E8';
+  txt('WE GARDEN',P,y,13,'#91B03E',600,FT);
+  txt(RW_DIAS[d.getDay()]+', '+d.getDate()+' de '+MESES[d.getMonth()],W-P,y,13,M,400,FB,'right');
+  y+=46;txt('Dinheiro nos bancos',P,y,15,M);
+  y+=45;txt(eur0(bancoTotal(u)),P,y,42,T,600,FT);
+  y+=10;
+  bancos.forEach(function(b){y+=22;var w=txt(eur0(b.valor),W-P,y,14,M,400,FB,'right');txt(rwNome(b.nome),P,y,14,M,400,FB,'left',W-2*P-w-12)});
+  y+=14;c.fillStyle='rgba(230,236,218,.16)';c.fillRect(P,y,W-2*P,1);y+=12;
+  linhas.forEach(function(l){y+=27;var w=txt(eur0(l[1]),W-P,y,16,T,600,FB,'right');txt(l[0],P,y,16,T,400,FB,'left',W-2*P-w-12)});
+  y+=24;caixa(P,y,W-2*P,70,11,'#91B03E');
+  txt('= Ficamos com',P+14,y+37,15,'#14200E',400);
+  txt(eur0(u.saldo_final.valor),W-P-14,y+39,28,'#14200E',600,FT,'right');
+  if(ant&&ant.saldo_final.valor!=null&&u.saldo_final.valor!=null){var da=pd(ant.data);txt(dif(u.saldo_final.valor-ant.saldo_final.valor)+' desde '+RW_DIAS[da.getDay()]+', '+dm(ant.data),W-P-14,y+58,12,'#14200E',400,FB,'right')}
+  y+=70+34;txt('Faturado, sem Zcampo',P,y,15,M);
+  y+=12;var lw=(W-2*P-8)/2,f=fu&&fu.faturacao;
+  [[f?'Em '+MESES[+f.mes.inicio.slice(5,7)-1]:'No mês',f?fatSemZC(f.mes):null],['No ano',f?fatSemZC(f.ano):null]].forEach(function(t,j){
+    var x=P+j*(lw+8);caixa(x,y,lw,64,11,'rgba(230,236,218,.08)');
+    txt(t[0],x+12,y+24,12.5,M);txt(eur0(t[1]),x+12,y+49,t[1]==null?15:21,T,600,FT,'left',lw-20)});
+  y+=64+28;
+  txt('Fonte: Resumo Financeiro diário, folha de '+dmy(u.data)+(fu&&fu.data!==u.data?' · faturação de '+dm(fu.data):''),P,y,11,'#7F8D6E',400,FB,'left',W-2*P);
+  return cv;
+}
+function rwFechar(){var o=document.getElementById('rw');if(o){if(o._url)URL.revokeObjectURL(o._url);o.remove()}}
+function rwAbrir(){
+  var u=ultimo();if(!u)return;rwFechar();
+  var fontes=document.fonts&&document.fonts.load?Promise.all(["400 14px 'Source Sans 3'","600 14px 'Source Sans 3'","600 14px Jost"].map(function(q){return document.fonts.load(q).catch(function(){})})):Promise.resolve();
+  fontes.then(function(){
+    rwDesenhar(u).toBlob(function(blob){
+      var nome='Resumo-financeiro-'+u.data+'.png',fich=null,partilha=false;
+      try{fich=new File([blob],nome,{type:'image/png'});partilha=matchMedia('(pointer:coarse)').matches&&!!navigator.canShare&&navigator.canShare({files:[fich]})}catch(e){}
+      var copia=!partilha&&!!(navigator.clipboard&&navigator.clipboard.write&&window.ClipboardItem);
+      var o=document.createElement('div');o.id='rw';o.className='rw';o._url=URL.createObjectURL(blob);
+      var av='';
+      if(u.data!==iso(new Date()))av+='<p class="rw-aviso">Estes números são da folha de '+dmy(u.data)+'. A folha de hoje ainda não chegou ao painel.</p>';
+      if(u.saldo_calculado!=null&&Math.abs(u.saldo_final.valor-u.saldo_calculado)>=0.005)av+='<p class="rw-aviso">Atenção: o saldo final da folha ('+eur(u.saldo_final.valor)+') não bate com a soma das linhas ('+eur(u.saldo_calculado)+'). Confirme antes de enviar.</p>';
+      o.innerHTML='<div class="rw-caixa" role="dialog" aria-modal="true" aria-label="Enviar resumo">'+av+'<img alt="Resumo financeiro de '+dmy(u.data)+'" src="'+o._url+'">'+
+        '<p class="rw-msg" role="status"></p><div class="rw-bts">'+
+        (partilha?'<button type="button" class="rw-p" data-a="partilhar">Enviar para o WhatsApp</button>':copia?'<button type="button" class="rw-p" data-a="copiar">Copiar imagem</button>':'')+
+        '<a class="rw-s" download="'+nome+'" href="'+o._url+'">Guardar imagem</a><button type="button" class="rw-s" data-a="fechar">Fechar</button></div></div>';
+      var msg=o.querySelector('.rw-msg');
+      o.addEventListener('click',function(e){
+        if(e.target===o){rwFechar();return}
+        var b=e.target.closest('[data-a]');if(!b)return;
+        if(b.dataset.a==='fechar'){rwFechar();return}
+        if(b.dataset.a==='partilhar'){msg.textContent='';navigator.share({files:[fich]}).then(rwFechar,function(x){if(!x||x.name!=='AbortError')msg.textContent='Não foi possível abrir a partilha. Use “Guardar imagem”.'})}
+        if(b.dataset.a==='copiar'){navigator.clipboard.write([new ClipboardItem({'image/png':blob})]).then(function(){msg.textContent='Copiada. Abra o grupo no WhatsApp e cole (⌘V ou Ctrl+V).'},function(){msg.textContent='O navegador não deixou copiar. Use “Guardar imagem”.'})}
+      });
+      document.body.appendChild(o);
+      var p=o.querySelector('.rw-p')||o.querySelector('[data-a=fechar]');p.focus();
+    },'image/png');
+  });
+}
+document.addEventListener('click',function(e){if(e.target.closest('[data-rw]'))rwAbrir()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')rwFechar()});
+
 function tesouraria(){
   var u=ultimo();
   var per=[[30,'30 dias'],[90,'90 dias'],[365,'12 meses'],[0,'Desde 2024']];
-  var h=cabecalho('Fonte: Resumo Financeiro diário.xlsx'+(u?' · última folha '+dmy(u.data):''),'Tesouraria','<div class="seg" role="group" aria-label="Período">'+per.map(function(p){return '<button type="button" data-per="'+p[0]+'" aria-pressed="'+(E.periodo===p[0])+'">'+p[1]+'</button>'}).join('')+'</div>');
+  var h=cabecalho('Fonte: Resumo Financeiro diário.xlsx'+(u?' · última folha '+dmy(u.data):''),'Tesouraria','<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">'+rwBotao()+'<div class="seg" role="group" aria-label="Período">'+per.map(function(p){return '<button type="button" data-per="'+p[0]+'" aria-pressed="'+(E.periodo===p[0])+'">'+p[1]+'</button>'}).join('')+'</div></div>');
   if(!u)return h+semDados();
   var ant=anterior(u),min=E.obj.saldo_minimo,nomeP=per.filter(function(p){return p[0]===E.periodo})[0][1].toLowerCase();
   var lim=E.periodo?iso(new Date(pd(u.data).getTime()-E.periodo*864e5)):'0',dias=E.dias.filter(function(d){return d.data>=lim});
@@ -2026,6 +2113,7 @@ var MEL_AREA={geral:null,tesouraria:['pf5','pf4','pf3'],faturacao:['pf8','pf1'],
   obras:['em6','bo5','fb3'],comercial:['ls3','ls2','bo4'],manutencao:['pf7','em1','bo6'],pessoas:['em2','fb1','fb5'],ferias:['em7','em3'],
   ponto:['fb5','bo7'],salarios:['pf6','lee4','lee2'],orcamento:['pf2','ls5','okr7'],pme:['pf2','pf5'],reunioes:['okr4','okr5','lee5'],armazem:['em8','em1']};
 function melArea(r){
+  if(!podeVer('melhoria'))return '';
   var ids=r==='geral'?MEL_INICIO:MEL_AREA[r];if(!ids||!ids.length)return '';
   var L;try{L=melLista(melDados())}catch(e){return ''}
   var I=(E.mel&&E.mel.itens)||{},por={};L.forEach(function(x){por[x.id]=x});
@@ -2038,7 +2126,7 @@ function melArea(r){
 
 /* ---------- navegação ---------- */
 
-function rota(){var h=(location.hash||'').replace('#','');return ['geral','financas','producao','rh','gestao','tesouraria','faturacao','obras','pessoas','ferias','ponto','comercial','manutencao','contabilidade','salarios','objetivos','orcamento','pme','melhoria','reunioes','documentos','armazem','calculo'].indexOf(h)>=0?h:'geral'}
+function rota(){var h=(location.hash||'').replace('#','');if(!podeVer(h))return 'geral';return ['geral','financas','producao','rh','gestao','tesouraria','faturacao','obras','pessoas','ferias','ponto','comercial','manutencao','contabilidade','salarios','objetivos','orcamento','pme','melhoria','reunioes','documentos','armazem','calculo'].indexOf(h)>=0?h:'geral'}
 var adiado=false;
 /* ---------- painéis de grupo: um cartão de resumo por separador ---------- */
 function rPoco(v,l,cls){return '<div class="poco"><span class="'+(cls||'')+'">'+v+'</span><small>'+l+'</small></div>'}
@@ -2090,7 +2178,7 @@ function desenhaMenu(r){
   function lk(e){return e[2]?'<a class="off" aria-disabled="true" tabindex="-1">'+e[1]+' <span>'+e[2]+'</span></a>':'<a href="#'+e[0]+'"'+(e[0]===r?' aria-current="page"':'')+'>'+e[1]+'</a>'}
   function ecra(id){return ECRAS.filter(function(e){return e[0]===id})[0]}
   var soltos=ECRAS.filter(function(e){return !grupoDe(e[0])}),h=soltos.filter(function(e){return e[0]==='geral'}).map(lk).join('');
-  GRUPOS.forEach(function(g){var ab=E.menuG===g[0],tem=g[2].indexOf(r)>=0||r===g[0];
+  GRUPOS.forEach(function(g){if(!podeVer(g[0]))return;var ab=E.menuG===g[0],tem=g[2].indexOf(r)>=0||r===g[0];
     h+='<button type="button" class="grupo'+(tem?' tem':'')+'" data-grupo="'+g[0]+'" aria-expanded="'+ab+'" aria-controls="g-'+g[0]+'"><span>'+g[1]+'</span><i aria-hidden="true"></i></button>'+
       '<div class="sub" id="g-'+g[0]+'"'+(ab?'':' hidden')+'><a href="#'+g[0]+'"'+(r===g[0]?' aria-current="page"':'')+'>Resumo</a>'+g[2].map(ecra).filter(Boolean).map(lk).join('')+'</div>'});
   h+=soltos.filter(function(e){return e[0]!=='geral'}).map(lk).join('');
@@ -2381,6 +2469,7 @@ function arranque(){
   Promise.all([window.claude.use('db'),window.claude.use('user')]).then(function(r){
     db=r[0];var user=r[1];
     if(!db){E.erro='A base de dados do painel não está disponível nesta vista.';render();return}
+    if(user&&user.papel)E.papel=user.papel();
     Promise.resolve(user?user.canEdit():false).then(function(c){E.podeEditar=!!c;render()},function(){});
     var falha=function(){E.erro='Não foi possível ler os dados. Recarregue a página.';render()};
     db.collection('tesouraria').onSnapshot(function(s){var d=[];s.docs.forEach(function(x){var y=x.data();(y.dias||[]).forEach(function(z){d.push(Object.assign({},z,{lido_em:y.lido_em,ficheiro:y.ficheiro}))})});d.sort(function(a,b){return a.data<b.data?-1:1});E.dias=d;E.pronto=true;render()},falha);
