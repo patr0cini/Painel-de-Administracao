@@ -109,6 +109,12 @@
     var b=new Blob([o.data],{type:o.mime||'application/octet-stream'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=o.filename||'ficheiro';
     document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000);return Promise.resolve();
   }};
-  window.claude={use:function(n){return pronto.then(function(){return n==='db'?db:n==='user'?user:n==='downloads'?downloads:null})}};
+  var manutencoes=cfg.manutencoes?{pedir:function(corpo){
+    return sb.auth.getSession().then(function(s){
+      var t=s.data&&s.data.session&&s.data.session.access_token;if(!t)throw new Error('sem sessão');
+      return fetch(cfg.manutencoes.url,{method:'POST',headers:{'Content-Type':'application/json',apikey:cfg.manutencoes.chave,Authorization:'Bearer '+cfg.manutencoes.chave,'x-painel-token':t},body:JSON.stringify(corpo)});
+    }).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.erro||('erro '+r.status));return j})});
+  }}:null;
+  window.claude={use:function(n){return pronto.then(function(){return n==='db'?db:n==='user'?user:n==='downloads'?downloads:n==='manutencoes'?manutencoes:null})}};
   if(document.body)arrancar();else document.addEventListener('DOMContentLoaded',arrancar);
 })();
