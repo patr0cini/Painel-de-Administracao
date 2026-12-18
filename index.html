@@ -473,6 +473,15 @@ textarea.rd-in{padding:10px 12px;resize:vertical}
 .mn-bt .ctl{min-height:44px;max-width:100%}
 .cel.falta,.cel.formacao,.cel.outro,.lg.outro{background:var(--aviso)}
 .seg button.prim,.seg button.prim:hover{background:var(--prim);color:#fff;border:0}
+.fabas{display:flex;flex-direction:column;gap:10px}
+.fanos{display:flex;gap:4px;border-bottom:1px solid var(--linha)}
+.fanos button{min-height:44px;min-width:88px;padding:0 18px;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;cursor:pointer;font-size:17px;color:var(--mute)}
+.fanos button:hover{background:var(--erva)}
+.fanos button[aria-pressed="true"]{border-bottom-color:var(--prim);color:inherit;font-weight:600}
+.fmeses{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}
+.fmeses button{min-height:40px;padding:0;border-radius:8px;border:1px solid var(--borda-ctl);background:var(--cartao);cursor:pointer;text-transform:capitalize}
+.fmeses button[aria-pressed="true"]{border-color:var(--verde-esc);background:var(--erva);font-weight:600}
+@media(max-width:900px){.fmeses{grid-template-columns:repeat(6,minmax(0,1fr))}.fmeses button{min-height:44px}}
 </style>
 </head>
 <body>
@@ -977,9 +986,9 @@ function foraNaSemana(){
   E.pessoas.forEach(function(p){if(p.estado==='baixa'||p.estado==='ferias'){var k=nrm(p.nome_curto||p.nome);if(!m[k])m[k]={nome:p.nome_curto||p.nome,p:p,l:[],estado:ESTADOS[p.estado]}}});
   return Object.keys(m).map(function(k){return m[k]}).sort(function(x,y){return x.nome<y.nome?-1:1});
 }
-function porRever(){
+function porRever(a){
   var r=[],ne=[],rev={};E.fed.forEach(function(e){if(e.acao==='revisto')rev[e.chave]=1});
-  E.ferias.forEach(function(f){(f.pessoas||[]).forEach(function(p){(p.por_rever||[]).forEach(function(x){var c=nrm(p.nome_mapa)+'|'+x.onde+'|'+x.texto;if(!rev[c])r.push(Object.assign({quem:p.nome_mapa,doc:f,rk:c},x))});if(/ainda n[aã]o entr/i.test(p.obs||''))ne.push(p)})});
+  E.ferias.forEach(function(f){if(a&&f.ano!==a)return;(f.pessoas||[]).forEach(function(p){(p.por_rever||[]).forEach(function(x){var c=nrm(p.nome_mapa)+'|'+x.onde+'|'+x.texto;if(!rev[c])r.push(Object.assign({quem:p.nome_mapa,doc:f,rk:c},x))});if(/ainda n[aã]o entr/i.test(p.obs||''))ne.push(p)})});
   if(ne.length)r.push({quem:ne.length===1?ne[0].nome_mapa:ne.length+' pessoas',onde:'Observações',texto:ne[0].obs,proposta:'mapa individual por entregar',doc:null});
   return r;
 }
@@ -1073,13 +1082,21 @@ function guardarFicha(){
 function atribuirEquipa(id,eq){var p=pes(id);if(!p||!db||!E.podeEditar||(p.equipa||'')===eq)return;
   gravarPessoa(id,{equipa:eq||null},p).then(function(){mnAplicar();if(E.psel===id)abrirFicha(id);render(true)},function(e){alert((e&&e.message)||'Não foi possível mudar a equipa.')})}
 
+function fAbas(hoje){
+  var a=E.fMes.a,m=E.fMes.m,ha=hoje.getFullYear(),anos=[ha,ha+1,a];
+  E.ferias.forEach(function(f){if(f.ano>=ha-1)anos.push(f.ano)});
+  anos=anos.filter(function(x,i,l){return l.indexOf(x)===i}).sort();
+  return '<div class="fabas"><div class="fanos" role="group" aria-label="Ano">'+anos.map(function(x){return '<button type="button" data-fano="'+x+'" aria-pressed="'+(x===a)+'">'+x+'</button>'}).join('')+'</div>'+
+    '<div class="fmeses" role="group" aria-label="Mês">'+MESES.map(function(n,i){return '<button type="button" data-fmes="'+i+'" aria-pressed="'+(i===m)+'" aria-label="'+n+' de '+a+'">'+n.slice(0,3)+'</button>'}).join('')+'</div>'+
+    (a>ha&&E.podeEditar?'<div class="sobre">Para marcar férias de '+a+', escolha o mês e carregue no primeiro dia, na linha da pessoa.</div>':'')+'</div>';
+}
 function feriasEcra(){
   var hoje=new Date();if(!E.fMes)E.fMes={a:hoje.getFullYear(),m:hoje.getMonth()};
   var a=E.fMes.a,m=E.fMes.m,nd=new Date(a,m+1,0).getDate(),mi=iso(new Date(a,m,1)),mf=iso(new Date(a,m,nd)),hi=iso(hoje);
   var doc=E.ferias.filter(function(f){return f.ano===a})[0]||E.ferias[0];
   var eqs=E.equipas.slice().sort(function(x,y){return (x.ordem||0)-(y.ordem||0)});
   var h=cabecalho(doc?'Fonte: '+esc(doc.ficheiro)+' · folha “'+esc(doc.folha)+'” · lido em '+esc(hora(doc.lido_em)):'Fonte: mapa de férias','Férias · '+MESES[m]+' de '+a,
-    '<div class="seg">'+(E.podeEditar?'<button type="button" class="prim" style="min-height:40px" id="f-marcar">Marcar férias</button>':'')+'<button type="button" data-fm="-1" aria-label="Mês anterior" style="min-width:44px">‹</button><button type="button" data-fm="1" aria-label="Mês seguinte" style="min-width:44px">›</button><button type="button" data-ft="0" aria-pressed="'+(!E.fTodos)+'">Só quem tem férias</button><button type="button" data-ft="1" aria-pressed="'+(!!E.fTodos)+'">Todas as pessoas</button><select class="ctl" id="f-eq" aria-label="Equipa"><option value="">Todas as equipas</option>'+eqs.map(function(e){return '<option value="'+esc(e.id)+'"'+(E.fEq===e.id?' selected':'')+'>'+esc(e.nome)+'</option>'}).join('')+'<option value="-"'+(E.fEq==='-'?' selected':'')+'>Sem equipa</option></select></div>');
+    '<div class="seg">'+(E.podeEditar?'<button type="button" class="prim" style="min-height:40px" id="f-marcar">Marcar férias</button>':'')+'<button type="button" data-fm="-1" aria-label="Mês anterior" style="min-width:44px">‹</button><button type="button" data-fm="1" aria-label="Mês seguinte" style="min-width:44px">›</button><button type="button" data-ft="0" aria-pressed="'+(!E.fTodos)+'">Só quem tem férias</button><button type="button" data-ft="1" aria-pressed="'+(!!E.fTodos)+'">Todas as pessoas</button><select class="ctl" id="f-eq" aria-label="Equipa"><option value="">Todas as equipas</option>'+eqs.map(function(e){return '<option value="'+esc(e.id)+'"'+(E.fEq===e.id?' selected':'')+'>'+esc(e.nome)+'</option>'}).join('')+'<option value="-"'+(E.fEq==='-'?' selected':'')+'>Sem equipa</option></select></div>')+fAbas(hoje);
   if(!E.ferias.length&&!E.fed.length&&E.fsel==null)return h+'<div class="cartao"><div class="vazio">O mapa de férias ainda não foi carregado.</div></div>';
   var P=periodos().filter(function(x){return x.inicio<=mf&&x.fim>=mi}),linhas={},ordem=[];
   function lin(nome){var k=nrm(nome);if(!linhas[k]){linhas[k]={nome:nome,p:pessoaDoMapa(nome),l:[],txt:''};ordem.push(k)}return linhas[k]}
@@ -1100,7 +1117,7 @@ function feriasEcra(){
       g+='<div class="'+c+'" data-fn="'+esc(r.nome)+'" data-fd="'+di.i+'"'+(t?' title="'+esc(t)+'"':'')+'></div>'});
     g+='</div>'});
   g+='</div></div><div class="legenda"><span><i class="lg ferias"></i>Férias</span><span><i class="lg estatuto"></i>Estatuto trabalhador</span><span><i class="lg lsv"></i>Licença sem vencimento</span><span><i class="lg baixa"></i>Baixa</span>'+(mnS?'<span><i class="lg outro"></i>Falta, formação ou outra</span>':'')+'<span><i class="lg conf"></i>Por confirmar</span><span><i class="lg fds"></i>Fim de semana</span><span><i class="lg hoje"></i>Hoje</span></div></section>';
-  var R=porRever();
+  var R=porRever(a);
   var pr='<section class="cartao" style="flex:2 1 480px;border-color:'+(R.length?'var(--aviso-linha)':'var(--linha)')+'" aria-label="Por rever"><h2>Por rever · '+R.length+'</h2><div class="sobre">Entradas do mapa que a leitura automática não conseguiu interpretar com certeza.</div>'+(R.length?R.map(function(x){
     return '<div class="nota" style="display:flex;flex-direction:column;gap:4px;padding-top:10px"><div class="cab"><b>'+esc(x.quem)+'</b><span class="sobre">'+esc(x.onde)+(x.celula?' · célula '+esc(x.celula):'')+'</span></div><div><code>'+esc(x.texto)+'</code> → '+esc(x.proposta)+(x.motivo?'<br><span class="sobre">'+esc(x.motivo)+'</span>':'')+'</div>'+(E.podeEditar&&x.rk?'<div><button type="button" class="ctl mini" data-frev="'+esc(x.rk)+'">Marcar como revisto</button> <button type="button" class="ctl mini" data-fn="'+esc(x.quem)+'">Abrir férias de '+esc(x.quem)+'</button></div>':'')+'</div>'}).join(''):'<div class="vazio">Nada por rever.</div>')+'</section>';
   var lim=iso(new Date(hoje.getTime()+56*864e5)),prox=periodos().filter(function(x){return x.inicio>hi&&x.inicio<=lim}).sort(function(x,y){return x.inicio<y.inicio?-1:1});
@@ -1113,7 +1130,9 @@ function feriasEcra(){
 var TIPOS_F={ferias:'Férias',estatuto:'Estatuto trabalhador',lsv:'Licença sem vencimento',baixa:'Baixa'};
 function chave(n,x){return nrm(n)+'|'+x.inicio+'|'+x.fim+'|'+x.tipo}
 function temEq(p){return !!(p.equipa&&equipa(p.equipa))}
-function nomesFerias(a){var m={},l=[];E.ferias.forEach(function(f){if(!a||f.ano===a)(f.pessoas||[]).forEach(function(p){var k=nrm(p.nome_mapa);if(!m[k]){m[k]=1;l.push(p.nome_mapa)}})});
+/* nomes que o mapa Excel escreve de maneira diferente da ficha */
+var NOMES_MAPA={'mohammad rubel':'Rubel'};
+function nomesFerias(a){var m={},l=[];E.ferias.forEach(function(f){if(!a||f.ano===a)(f.pessoas||[]).forEach(function(p){var k=nrm(p.nome_mapa),q=a>new Date().getFullYear()&&pessoaDoMapa(p.nome_mapa);if(q&&q.estado==='saiu')return;if(!m[k]){m[k]=1;l.push(p.nome_mapa)}})});
   ativos().forEach(function(p){var n=p.nome_curto||p.nome,k=nrm(n);if(!m[k]&&!m[nrm(p.nome)]){m[k]=1;l.push(n)}});
   return l.sort(function(x,y){return nrm(x)<nrm(y)?-1:1})}
 function edicao(d){if(!db)return Promise.reject();d.por=E.uid||null;d.em=new Date().toISOString();return db.collection('ferias_edicoes').add(d)}
@@ -2410,7 +2429,7 @@ function relContabCartoes(d){
     ['Gastos com o pessoal',pv.pes,T.pessoal,Z.pessoal||'A contabilidade junta todos os meses uma estimativa das férias e dos subsídios a pagar. Nos balancetes que o painel lê esse valor ainda não aparece (leitura do painel, a confirmar com a contabilidade).'],
     ['Lucro da atividade (EBITDA)',pv.eb,T.ebitda,Z.ebitda||'É o efeito das duas diferenças acima, mais os juros recebidos (cerca de 1 500 €), que a contabilidade não conta no lucro da atividade.']];
   var c1='<section class="cartao" aria-label="Painel e contabilidade"><div class="sobre">'+esc(relFonte(R))+'</div><h2>O painel e a contabilidade não dão o mesmo lucro</h2>'+
-    '<p style="margin:6px 0 0;max-width:78ch;line-height:1.5">Os números deste ecrã vêm dos balancetes tal como estão. A contabilidade, no relatório provisório, já faz alguns dos acertos que normalmente só se fazem no fecho do ano. Por isso o lucro dela é mais baixo, e mais próximo do que vai ficar nas contas finais.</p>'+
+    '<p style="margin:6px 0 0;max-width:78ch;line-height:1.5">Os números deste ecrã vêm dos balancetes tal como estão. A contabilidade, no relatório provisório, já faz alguns dos acertos que normalmente só se fazem no fecho do ano. '+(T.ebitda>=pv.eb?'Neste relatório o lucro dela é mais alto do que o do painel; as linhas abaixo mostram porquê.':'Por isso o lucro dela é mais baixo, e mais próximo do que vai ficar nas contas finais.')+'</p>'+
     '<div class="rolo"><table style="min-width:680px;margin-top:10px"><thead><tr><th>Até '+MESES[R.ate_mes-1]+'</th><th class="r">Painel</th><th class="r">Contabilidade</th><th class="r">Diferença</th><th>Porquê</th></tr></thead><tbody>'+
     linhas.map(function(l){return '<tr><td><b>'+l[0]+'</b></td><td class="r">'+eur0(l[1])+'</td><td class="r"><b>'+eur0(l[2])+'</b></td><td class="r '+(l[2]<l[1]&&l[0]!=='Gastos com o pessoal'||l[2]>l[1]&&l[0]==='Gastos com o pessoal'?'warn':'')+'">'+dif(l[1],l[2])+'</td><td style="white-space:normal;min-width:260px"><span class="cod" style="line-height:1.45">'+esc(l[3])+'</span></td></tr>'}).join('')+
     '<tr><td><b>Resultado antes de impostos</b></td><td class="r mute">—</td><td class="r"><b>'+eur0(T.rai)+'</b></td><td></td><td><span class="cod">Depois do desgaste dos equipamentos e dos juros.</span></td></tr></tbody></table></div>'+
@@ -2420,7 +2439,7 @@ function relContabCartoes(d){
     '<div class="rolo"><table style="min-width:560px"><thead><tr><th></th><th class="r">Contabilidade</th><th class="r">Estimativa do painel</th><th class="r">'+(R.ano-1)+' (contas fechadas)</th></tr></thead><tbody>'+
     '<tr><td><b>Faturação do ano</b></td><td class="r"><b>'+eur0(P.faturacao)+'</b></td><td class="r">'+(B?eur0(B.vnEst):'—')+'</td><td class="r">'+eur0(P.faturacao_2025)+'</td></tr>'+
     '<tr><td><b>Lucro final (resultado líquido)</b></td><td class="r"><b>'+eur0(P.resultado_liquido)+'</b></td><td class="r mute">'+(est&&est.rai!=null?'cerca de '+eur0(Math.round(est.rai*0.8/1000)*1000):'—')+'</td><td class="r">'+eur0(P.resultado_liquido_2025)+'</td></tr></tbody></table></div>'+
-    '<p style="margin:8px 0 0;max-width:78ch;line-height:1.5"><b>Porque são diferentes.</b> A contabilidade pega no que se faturou até '+nm+', divide por '+R.ate_mes+' e multiplica por 12: supõe que os últimos '+falta+' meses são iguais à média do ano. O painel usa o ritmo de '+(R.ano-1)+' para esses meses, em que '+MESES[R.ate_mes]+' a dezembro foram meses fortes; mas parte de um lucro até '+nm+' mais alto, sem os acertos de cima. A verdade deve ficar entre as duas. Em qualquer caso, um lucro bem abaixo de '+(R.ano-1)+' é provável: '+(function(){var a=T.vn_tabela||T.faturacao,b=T.faturacao_ano_anterior||T.faturacao_ago2025,v=b?(a-b)/b*100:0;return Math.abs(v)<3?'a faturação está igual à do ano passado':'a faturação está '+Math.abs(v).toFixed(0)+' % '+(v<0?'abaixo':'acima')+' da do ano passado'})()+' e os gastos subiram.</p>'+
+    '<p style="margin:8px 0 0;max-width:78ch;line-height:1.5"><b>Porque são diferentes.</b> A contabilidade pega no que se faturou até '+nm+', divide por '+R.ate_mes+' e multiplica por 12: supõe que '+(falta===1?'o último mês é igual':'os últimos '+falta+' meses são iguais')+' à média do ano. O painel usa o ritmo de '+(R.ano-1)+' para '+(falta===1?'esse mês, em que dezembro foi um mês forte':'esses meses, em que '+MESES[R.ate_mes]+' a dezembro foram meses fortes')+'; mas parte de um lucro até '+nm+(pv.eb>=T.ebitda?' mais alto':' mais baixo')+', sem os acertos de cima. A verdade deve ficar entre as duas. Em qualquer caso, '+(function(){var a=P.resultado_liquido,b=P.resultado_liquido_2025,v=b?(a-b)/b*100:0;return Math.abs(v)<10?'a contabilidade prevê um lucro parecido com o de '+(R.ano-1):v<0?'é provável um lucro bem abaixo do de '+(R.ano-1):'a contabilidade prevê um lucro acima do de '+(R.ano-1)+' ('+eur0(a)+' contra '+eur0(b)+')'})()+': '+(function(){var a=T.vn_tabela||T.faturacao,b=T.faturacao_ano_anterior||T.faturacao_ago2025,v=b?(a-b)/b*100:0;return Math.abs(v)<3?'a faturação está igual à do ano passado':'a faturação está '+Math.abs(v).toFixed(0)+' % '+(v<0?'abaixo':'acima')+' da do ano passado'})()+(P.despesas_pct>0?' e os gastos previstos sobem '+P.despesas_pct+' %.':'.')+'</p>'+
     '<h3 style="margin:16px 0 6px">Onde os gastos subiram (até '+nm+', segundo a contabilidade)</h3><div class="rolo"><table style="min-width:520px"><thead><tr><th>Rubrica</th><th class="r">'+R.ano+'</th><th class="r">'+(R.ano-1)+'</th><th class="r">Variação</th></tr></thead><tbody>'+
     R.despesas.slice().sort(function(a,b){return (b[1]-b[2])-(a[1]-a[2])}).map(function(x){var v=x[2]?(x[1]-x[2])/x[2]*100:null;return '<tr><td>'+esc(x[0])+'</td><td class="r">'+eur0(x[1])+'</td><td class="r mute">'+eur0(x[2])+'</td><td class="r '+(v>20?'warn':'')+'">'+(v==null?'—':(v>=0?'+':'−')+Math.abs(v).toFixed(0)+' %')+'</td></tr>'}).join('')+'</tbody></table></div>'+
     '<div class="sobre">Faturação até '+nm+', na tabela da contabilidade: '+eur0(T.vn_tabela||T.faturacao)+' em '+R.ano+' e '+eur0(T.faturacao_ano_anterior||T.faturacao_ago2025)+' em '+(R.ano-1)+'. Estes valores são uma previsão da contabilidade e não se atualizam sozinhos: mudam quando chegar o relatório seguinte.</div></section>';
@@ -2440,8 +2459,8 @@ function relContabObras(){
 function relContabImpostos(){
   var R=relContab();if(!R||!R.impostos)return '';var I=R.impostos;
   return '<section class="cartao" style="flex:1 1 360px" aria-label="Impostos previstos"><div class="sobre">'+esc(relFonte(R))+'</div><h2>Imposto sobre o lucro (IRC) de '+R.ano+'</h2>'+
-    '<div class="grelha" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">'+rPoco(eur0(I.irc_estimado),'IRC estimado do ano')+rPoco(eur0(I.pagamentos_conta_retencoes),'Já pago por conta')+rPoco(eur0(I.a_recuperar),'A receber de volta a partir de '+dmy(I.recuperar_a_partir),'ok')+'</div>'+
-    '<p style="margin:10px 0 0;line-height:1.5">Ao longo do ano a empresa paga IRC adiantado (pagamentos por conta). Como a contabilidade prevê um lucro mais baixo, pagou-se mais do que o imposto devido, e a diferença volta em '+I.recuperar_a_partir.slice(0,4)+'.</p>'+
+    '<div class="grelha" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">'+rPoco(eur0(I.irc_estimado),'IRC estimado do ano')+rPoco(eur0(I.pagamentos_conta_retencoes),'Já pago por conta')+(I.a_pagar!=null?rPoco(eur0(I.a_pagar),'A pagar até '+dmy(I.pagar_ate),'warn'):rPoco(eur0(I.a_recuperar),'A receber de volta a partir de '+dmy(I.recuperar_a_partir),'ok'))+'</div>'+
+    '<p style="margin:10px 0 0;line-height:1.5">Ao longo do ano a empresa paga IRC adiantado (pagamentos por conta). '+(I.a_pagar!=null?'Com o lucro que a contabilidade prevê, o imposto do ano passa o que já foi pago por conta, e a diferença paga-se até '+dmy(I.pagar_ate)+'.':'Como a contabilidade prevê um lucro mais baixo, pagou-se mais do que o imposto devido, e a diferença volta em '+I.recuperar_a_partir.slice(0,4)+'.')+'</p>'+
     '<h3 style="margin:14px 0 6px">Pagamentos por conta a fazer em '+(R.ano+1)+'</h3>'+I.ppc_2027.map(function(p){return '<div class="nota cab"><span>'+MESES[+p[0].slice(5,7)-1]+' de '+p[0].slice(0,4)+'</span><span>'+eur(p[1])+'</span></div>'}).join('')+
     '<div class="sobre">Previsão da contabilidade; o valor final só se conhece no fecho das contas.</div></section>';
 }
@@ -2739,6 +2758,8 @@ document.getElementById('main').addEventListener('click',function(e){
   b=e.target.closest('[data-pes]');if(b){abrirFicha(b.dataset.pes);render(true);return}
   b=e.target.closest('[data-fm]');if(b){var mm=E.fMes.m+(+b.dataset.fm);E.fMes={a:E.fMes.a+Math.floor(mm/12),m:(mm%12+12)%12};render(true);return}
   b=e.target.closest('[data-ft]');if(b){E.fTodos=b.dataset.ft==='1';render(true);return}
+  b=e.target.closest('[data-fano]');if(b){var fa=+b.dataset.fano,fh=new Date();if(fa!==E.fMes.a){E.fMes={a:fa,m:fa===fh.getFullYear()?fh.getMonth():0};E.fTodos=fa>fh.getFullYear()}render(true);return}
+  b=e.target.closest('[data-fmes]');if(b){E.fMes={a:E.fMes.a,m:+b.dataset.fmes};render(true);return}
   b=e.target.closest('[data-cano]');if(b){E.cAno=b.dataset.cano==='todos'?'todos':+b.dataset.cano;E.cLim=40;render(true);window.scrollTo(0,0);return}
   b=e.target.closest('[data-mlv]');if(b){E.melLv=b.dataset.mlv;render(true);return}
   b=e.target.closest('[data-mest]');if(b){E.melEst=b.dataset.mest;render(true);return}
@@ -3058,7 +3079,7 @@ function arranque(){
     db.collection('manutencao').onSnapshot(function(s){var m={};s.docs.forEach(function(x){m[x.id]=x.data()});E.man=m;render()},falha);
     db.collection('comercial').onSnapshot(function(s){var c={},pp=null;s.docs.forEach(function(x){if(x.id==='pipeline')pp=x.data();else c[x.id]=x.data()});E.com=c;E.pipe=pp;render()},falha);
     db.collection('ferias_edicoes').onSnapshot(function(s){E.fed=s.docs.map(function(x){return Object.assign({id:x.id},x.data())});E.fedLido=true;mnSincronizar();render()},falha);
-    db.collection('ferias').onSnapshot(function(s){E.ferias=s.docs.map(function(x){return x.data()});E.feriasLido=true;mnSincronizar();render()},falha);
+    db.collection('ferias').onSnapshot(function(s){E.ferias=s.docs.map(function(x){var d=x.data();(d.pessoas||[]).forEach(function(p){p.nome_mapa=NOMES_MAPA[nrm(p.nome_mapa)]||p.nome_mapa});return d});E.feriasLido=true;mnSincronizar();render()},falha);
     if(user&&user.id)Promise.resolve(user.id()).then(function(i){E.uid=i;if(i&&user.profiles)user.profiles([i]).then(function(ps){E.meuNome=(ps&&ps[i]&&ps[i].name)||'';render()},function(){});render()},function(){});
     db.collection('documentos').onSnapshot(function(s){E.docs=s.docs.map(function(x){return Object.assign({id:x.id},x.data())});render()},function(){});
     db.collection('documentos_registo').onSnapshot(function(s){E.docReg=s.docs.map(function(x){return Object.assign({id:x.id},x.data())});docNomes(user);render()},function(){});
